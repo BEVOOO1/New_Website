@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Tenor+Sans&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Tenor+Sans&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" imagesrcset="myimage-800.webp 800w, myimage-1200.webp 1200w" imagesizes="(min-width:1920px) 520px, (min-width:1536px) 460px, (min-width:901px) 400px, 240px" type="image/webp" fetchpriority="high" media="(min-width:640px)">
 <link rel="stylesheet" href="shared.css">
 <style>
 .hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-h);position:relative;overflow:hidden;}
@@ -27,14 +28,16 @@
 .hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;}
 .eyebrow-line{width:40px;height:1px;background:var(--gold);}
 .eyebrow-text{font-family:'Tenor Sans',sans-serif;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);}
-.hero-name{font-family:'Cinzel',serif;font-size:clamp(3.8rem,8vw,7rem);font-weight:400;line-height:.95;letter-spacing:-.02em;margin-bottom:.5rem;background:linear-gradient(135deg,#fff 30%,rgba(212,175,120,.8) 70%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:shimmer 7s linear infinite;}
-@keyframes shimmer{to{background-position:200% center;}}
+.hero-name{font-family:'Cinzel',serif;font-size:clamp(3.8rem,8vw,7rem);font-weight:400;line-height:.95;letter-spacing:-.02em;margin-bottom:.5rem;background:linear-gradient(108deg,#f8f2e8 0%,#c9a96e 22%,#fff7e2 40%,#a97f49 58%,#ead7ac 76%,#fffaf0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 100%;animation:shimmer 10s ease-in-out infinite alternate;}
+@keyframes shimmer{from{background-position:0% center;}to{background-position:100% center;}}
+@media(prefers-reduced-motion:reduce){.hero-name{animation:none;background-position:50% center;}}
 .hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2vw,1.3rem);color:var(--text-muted);margin-bottom:2.5rem;}
 .hero-desc{font-family:'Tenor Sans',sans-serif;font-size:.88rem;line-height:1.9;color:var(--text-dim);max-width:480px;margin-bottom:3rem;}
 .hero-cta-row{display:flex;gap:1rem;flex-wrap:wrap;}
 .portrait-card{position:relative;animation:fadeUp 1s .3s ease both;}
 .portrait-glow{position:absolute;inset:-2px;border-radius:26px;background:linear-gradient(135deg,rgba(212,175,120,.3),transparent 50%,rgba(180,210,255,.15));z-index:-1;filter:blur(8px);}
 .portrait-frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:var(--glass);border:1px solid var(--border-gold);}
+.portrait-frame picture{position:absolute;inset:0;display:block;}
 .portrait-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) brightness(.88) contrast(1.05);}
 .portrait-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(212,175,120,.08) 0%,transparent 40%,rgba(6,8,16,.6) 100%);}
 .portrait-badges{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;z-index:10;display:flex;flex-direction:column;gap:.5rem;}
@@ -85,6 +88,26 @@
   .work-grid{grid-template-columns:1fr 1fr;gap:.5rem;}
   .wc-title{font-size:.68rem;}
 }
+@media(min-width:640px) and (max-width:900px){
+  .nav-links,.nav-pill-track{display:none!important;}
+  .nav-menu-btn{display:flex!important;}
+  .hero{min-height:min(100vh,800px);min-height:min(100svh,800px);}
+  .hero-inner{grid-template-columns:minmax(0,1fr) clamp(190px,29vw,240px);gap:clamp(1.5rem,4vw,2.5rem);}
+  .portrait-card{display:block!important;}
+  .hero-name{font-size:clamp(3.2rem,7.2vw,4.2rem);}
+  .hero-eyebrow{margin-bottom:1.25rem;}
+  .hero-sub{font-size:1.1rem;margin-bottom:1.5rem;}
+  .hero-desc{font-size:.84rem;margin-bottom:1.75rem;}
+  .hero-cta-row{flex-direction:column;align-items:flex-start;gap:.65rem;}
+}
+@media(max-width:600px){
+  .hero{min-height:100vh;min-height:100svh;align-items:flex-start;padding-top:calc(var(--nav-h) + 1rem);padding-bottom:2rem;}
+  .hero-inner{padding:1.75rem 0 1rem;}
+  .hero-eyebrow{margin-bottom:1.5rem;}
+  .hero-name{font-size:clamp(3rem,15vw,4rem);}
+  .hero-sub{margin-bottom:1.5rem;}
+  .hero-desc{margin-bottom:1.75rem;}
+}
 </style>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
@@ -103,7 +126,7 @@
       <a href="competitions.html">Competitions</a>
       <a href="blog.html">Blog</a>
     </div>
-    <button class="nav-menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
@@ -130,7 +153,10 @@
         <div class="portrait-card">
           <div class="portrait-glow"></div>
           <div class="portrait-frame">
-            <img src="myimage.jpg" alt="Bavly Badr" decoding="async" loading="lazy">
+            <picture>
+              <source media="(min-width:640px)" type="image/webp" srcset="myimage-800.webp 800w, myimage-1200.webp 1200w" sizes="(min-width:1920px) 520px, (min-width:1536px) 460px, (min-width:901px) 400px, 240px">
+              <img src="myimage.jpg" alt="Bavly Badr" width="1200" height="1600" decoding="async" loading="lazy" fetchpriority="high">
+            </picture>
             <div class="portrait-badges">
               <span class="pbadge">Computer Engineering</span>
               <span class="pbadge">Church Designer &amp; Editor</span>
@@ -178,10 +204,10 @@
 <script src="db.js"></script><script src="shared.js"></script>
 <script>
 async function loadRecent() {
-  const posts = await DB.blog.getAll();
+  const posts = await DB.blog.getRecent();
   const el = document.getElementById('recent-posts');
   if (!posts.length) { el.innerHTML = `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.82rem;padding:1rem 0;">No blog posts yet. <a href="admin.html" style="color:var(--gold);">Add one in the admin panel →</a></div>`; return; }
-  el.innerHTML = posts.slice(0,4).map(p=>`
+  el.innerHTML = posts.map(p=>`
     <a class="recent-card" href="blog.html#${escAttr(p.id)}">
       <div class="rc-type">${sanitizeHTML(p.category||'Blog')}</div>
       <div class="rc-title">${sanitizeHTML(p.title)}</div>

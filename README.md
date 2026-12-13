@@ -1,6 +1,8 @@
 # Bavly Badr Portfolio — v13
 
-A fully publish-ready personal portfolio CMS built with vanilla HTML/CSS/JS + Supabase cloud backend.
+A personal portfolio CMS built with vanilla HTML/CSS/JS, Supabase, and protected
+Vercel admin functions. Configure the deployment as described below before
+using the admin panel in production.
 
 ---
 
@@ -22,68 +24,64 @@ A fully publish-ready personal portfolio CMS built with vanilla HTML/CSS/JS + Su
 
 ---
 
-## 🔐 Google Authentication Setup (REQUIRED before publishing)
+## Google Authentication and Vercel Setup
 
-The admin panel is protected by **Google OAuth** — only your Gmail address can sign in.
-The old PIN system has been removed (it was visible in the page source — a security risk).
+The admin API verifies Google ID tokens server-side and issues a signed,
+HttpOnly, Secure, SameSite=Strict cookie. Admin writes and uploads require that
+cookie; the service-role key is never sent to the browser. The production admin
+API requires Vercel Functions and HTTPS.
 
-### Step 1 — Create a Google OAuth Client ID (~3 minutes)
+1. In Google Cloud Console, create or select a **Web application** OAuth client.
+   Add the production domain under **Authorised JavaScript origins**.
+   If you create a new client, update `GOOGLE_CLIENT_ID` in `admin.html` to
+   match the Vercel environment variable.
+2. Set these Vercel environment variables for Production (and Preview if
+   needed):
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY` — server-side only; never put this in HTML or
+     `db.js`
+   - `GOOGLE_CLIENT_ID` — must match the public client ID in `admin.html`
+   - `ADMIN_EMAIL` — the single Google account allowed to administer the site
+   - `ADMIN_SESSION_SECRET` — at least 32 characters; generate one with
+     `py -c "import secrets; print(secrets.token_urlsafe(48))"`
+   - `ADMIN_ALLOWED_ORIGINS` — comma-separated exact origins, e.g.
+     `https://yourdomain.com,https://bavlybadr.vercel.app` (no trailing slash)
+3. Run `supabase-setup.sql` in the Supabase SQL Editor. It retains public
+   content reads but removes the previous anonymous write and audio upload /
+   delete policies. Apply it to the live project before relying on the new
+   server API.
+4. Deploy this project to Vercel over HTTPS. Vercel installs the Python
+   function dependency from `requirements.txt`.
 
-1. Go to **https://console.cloud.google.com/**
-2. Create a new project (or use an existing one)
-3. Navigate to **APIs & Services → Credentials**
-4. Click **Create Credentials → OAuth 2.0 Client ID**
-5. Choose **Web application**
-6. Under **Authorised JavaScript origins**, add:
-   - `https://yourdomain.com` (your live domain)
-   - `http://localhost` (for local testing)
-7. Click **Create** and copy the **Client ID** shown
-
-### Step 2 — Paste it into admin.html
-
-Open `admin.html` and find these two lines near the top of the script block:
-
-```js
-const ALLOWED_EMAIL    = 'bavlybadr61@gmail.com';  // Your Gmail
-const GOOGLE_CLIENT_ID = 'PASTE_YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com';
-```
-
-Replace the placeholder with your actual Client ID. That is all.
-
-### How it works
-
-- User clicks **Sign in with Google** → Google popup appears
-- Google returns a token → the app fetches your email from Google's API
-- If the email matches `ALLOWED_EMAIL`, a session is saved (8-hour TTL) and admin unlocks
-- Wrong email → access denied with a clear message
-- **Sign Out** in the sidebar clears the session and revokes the Google token
-- No passwords stored anywhere. Google handles all authentication.
+The email allowlist is configured only with `ADMIN_EMAIL` in Vercel. The
+browser-side client ID is public, but must be the same ID as the server value.
+Do not host the production admin on GitHub Pages or another static-only host:
+those hosts do not run the protected `/api/admin/*` functions.
 
 ---
 
 ## 🚀 Before Publishing Checklist
 
-1. Follow the Google Auth setup above and add your Client ID to admin.html
-2. Add `ALLOWED_EMAIL` set to your Gmail address (already set to bavlybadr61@gmail.com)
+1. Configure the Vercel environment variables listed above.
+2. Set `ADMIN_EMAIL` to the intended Google account.
 3. Add your photo as `myimage.jpg` in the same folder as the HTML files
 4. Update name, bio, GitHub/Facebook links in `index.html`
-5. Add your live domain to Google OAuth authorised origins after deploying
+5. Add your live domain to Google OAuth authorised origins and `ADMIN_ALLOWED_ORIGINS`
 6. Add a `favicon.ico` (optional but recommended)
 
 ---
 
 ## 📦 Deployment
 
-This is a static HTML portfolio — deploy anywhere:
+The public pages are static HTML, but protected CMS writes and uploads use
+Vercel Python Functions. Deploy the production site to Vercel:
 
 | Platform | How |
 |----------|-----|
-| Netlify | Drag the folder onto netlify.com/drop |
-| GitHub Pages | Push to repo → Settings → Pages → Deploy from branch |
-| Vercel | Connect GitHub repo, zero config |
-| Any static host | Upload all files to the root directory |
+| Vercel | Connect the repository, configure the environment variables above, and deploy |
 
-After deploying, add your live URL to the Google OAuth Authorised JavaScript Origins.
+After deploying, add the production URL to the Google OAuth authorised
+JavaScript origins and to `ADMIN_ALLOWED_ORIGINS`.
 
 ---
 
@@ -92,12 +90,51 @@ After deploying, add your live URL to the Google OAuth Authorised JavaScript Ori
 All content lives in Supabase (PostgreSQL + Storage):
 
 - Tables: design, video, violin, competitions, blog, projects
-- Audio files stored in Supabase Storage bucket (up to 50MB per file)
+- Images and audio are stored in public Supabase Storage buckets (10MB images,
+  50MB audio); the admin API issues short-lived signed upload URLs only after
+  authenticating the admin session
 - Images auto-compressed to WebP at max 900x900px / 78% quality
 - 30-second in-memory cache — panel switching is instant on repeat visits
 
-The Supabase anon key in db.js is safe to be public. It only allows reads.
-Writes are protected by Supabase Row Level Security (RLS).
+### Copy Supabase Storage files to Filebase
+
+The migration script copies files from the Supabase `images` and `audio`
+Storage buckets to Filebase S3-compatible storage. It downloads a local copy
+to `supabase-downloads/` and uploads each object under the same bucket-name
+prefix in the configured Filebase bucket. The Supabase database and its
+stored URLs are not changed, and source files are not deleted.
+
+1. Install Python and run `py -m pip install -r requirements-migrate.txt`.
+2. Fill in `.env.migrate.local` with your Filebase access key, secret key, and
+   existing destination bucket name. Keep this file private; never paste
+   credentials into chat or `db.js`.
+3. For a Supabase export ZIP, run
+   `py migrate_supabase_to_filebase.py --archive "C:\path\to\storage-export.zip"`.
+   The ZIP must contain the exported `images` and/or `audio` buckets. Files
+   are also saved locally under `supabase-downloads/`.
+4. To copy directly from a live Supabase project instead, also fill in its URL,
+   **service-role** key, and bucket names in `.env.migrate.local`, then run
+   `py migrate_supabase_to_filebase.py`.
+5. To upload base64 images from `design.image` rows as files without changing
+   the rows, run `py migrate_supabase_to_filebase.py --embedded-design-images`.
+   This is useful for private buckets; public-site URLs still require a
+   publicly readable bucket or a server that can provide signed URLs.
+6. To convert embedded `design.image` values to JPEG data URLs for the website
+   and upload private JPEG copies to Filebase, run
+   `py migrate_supabase_to_filebase.py --convert-design-images-to-jpeg`.
+   Transparent pixels are composited onto white. This mode updates the
+   Supabase rows so the website continues loading images without public
+   Filebase access.
+
+The script uses the Supabase service-role key only for this local migration.
+Do not expose that key in the website or deploy it. Check Filebase bucket
+permissions and your application’s media URLs separately before switching
+traffic to Filebase.
+
+The Supabase anon key in `db.js` is public and used for public reads. Admin
+writes are proxied through the Vercel API using the server-only service-role
+key. Supabase RLS and table grants must be updated by running
+`supabase-setup.sql` in the live project.
 
 ---
 
@@ -105,8 +142,10 @@ Writes are protected by Supabase Row Level Security (RLS).
 
 | Layer | How |
 |-------|-----|
-| Admin access | Google OAuth — only one whitelisted Gmail can unlock |
-| Session | 8-hour TTL in sessionStorage (auto-clears when tab closes) |
+| Admin access | Google ID token verified server-side against `ADMIN_EMAIL` |
+| Session | Signed 8-hour HttpOnly, Secure, SameSite=Strict cookie |
+| Writes/uploads | Vercel API, server-only service-role key, allowlisted tables and buckets |
+| Database | Public reads only; remove anonymous write policies with `supabase-setup.sql` |
 | XSS | All user content uses sanitizeHTML() / escAttr() — no raw innerHTML from user input |
 | URLs | Only https://, http://, data:image/ are accepted |
 | Files | Type whitelist + 10MB image limit + 50MB audio limit |

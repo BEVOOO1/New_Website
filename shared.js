@@ -6,19 +6,24 @@
    + Security helpers (XSS sanitizer)
 ════════════════════════════════════════ */
 
-// ── CANVAS BACKGROUND (throttled to 24fps, paused when hidden) ──
+// ── CANVAS BACKGROUND (reduced-rate, paused when hidden or motion is disabled) ──
 (function () {
   const canvas = document.getElementById('bg-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let W, H, animId, lastFrame = 0;
-  const INTERVAL = 1000 / 24; // 24fps — orbs move slowly, no need for 60fps
+  if (!ctx) return;
+  let W, H, animId = null, frameTimer = null;
+  const INTERVAL = 1000 / (window.matchMedia('(max-width:767px)').matches ? 18 : 24);
   const isMobile = window.matchMedia('(max-width:767px)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionEnabled = !reduceMotion.matches;
 
-  const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
-  resize();
-  const ro = new ResizeObserver(resize);
-  ro.observe(document.documentElement);
+  const resize = () => {
+    W = Math.max(1, window.innerWidth);
+    H = Math.max(1, window.innerHeight);
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+  };
 
   const orbs = [
     { x: .15, y: .2,  r: .45, hue: 38,  s: 65, base: .055, phase: 0   },
@@ -41,12 +46,34 @@
   }));
 
   let t = 0;
-  const draw = (ts) => {
-    animId = requestAnimationFrame(draw);
-    if (ts - lastFrame < INTERVAL) return; // throttle
-    lastFrame = ts;
+  function scheduleFrame() {
+    if (document.hidden || animId !== null || frameTimer !== null) return;
+    if (motionEnabled) {
+      frameTimer = window.setTimeout(() => {
+        frameTimer = null;
+        if (!document.hidden) animId = requestAnimationFrame(draw);
+      }, INTERVAL);
+    } else {
+      animId = requestAnimationFrame(draw);
+    }
+  }
+
+  function cancelScheduledFrame() {
+    if (frameTimer !== null) {
+      clearTimeout(frameTimer);
+      frameTimer = null;
+    }
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+  }
+
+  function draw() {
+    animId = null;
+    if (document.hidden) return;
     ctx.clearRect(0, 0, W, H);
-    t += .004;
+    if (motionEnabled) t += .004;
 
     orbs.forEach(o => {
       const x = o.x * W + Math.sin(t * .4 + o.phase) * .06 * W;
@@ -64,12 +91,14 @@
     });
 
     dust.forEach(p => {
-      p.x += p.vx + Math.sin(t * .8 + p.b) * .00007;
-      p.y += p.vy;
-      p.b += .011;
-      if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
-      if (p.x < -.02) p.x = 1.02;
-      if (p.x > 1.02) p.x = -.02;
+      if (motionEnabled) {
+        p.x += p.vx + Math.sin(t * .8 + p.b) * .00007;
+        p.y += p.vy;
+        p.b += .011;
+        if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+        if (p.x < -.02) p.x = 1.02;
+        if (p.x > 1.02) p.x = -.02;
+      }
       const alpha = p.a * (.4 + .6 * Math.abs(Math.sin(p.b * .7)));
       ctx.beginPath();
       ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
@@ -96,14 +125,31 @@
         }
       }
     }
-  };
+    if (motionEnabled) scheduleFrame();
+  }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(animId); animId = null; }
-    else if (!animId) animId = requestAnimationFrame(draw);
+    if (document.hidden) cancelScheduledFrame();
+    else scheduleFrame();
   });
 
-  animId = requestAnimationFrame(draw);
+  const onMotionPreferenceChange = event => {
+    motionEnabled = !event.matches;
+    cancelScheduledFrame();
+    scheduleFrame();
+  };
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', onMotionPreferenceChange);
+  } else if (reduceMotion.addListener) {
+    reduceMotion.addListener(onMotionPreferenceChange);
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    scheduleFrame();
+  }, { passive: true });
+  resize();
+  scheduleFrame();
 })();
 
 // ── SCROLL PROGRESS BAR ──

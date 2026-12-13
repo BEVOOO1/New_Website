@@ -72,29 +72,37 @@ const DB = (() => {
     return (rows && rows[0]) || null;
   }
 
-  // INSERT a row
+  async function adminWrite(payload) {
+    const res = await fetch('/api/admin/content', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const text = await res.text();
+    const result = text ? JSON.parse(text) : null;
+    if (!res.ok) {
+      throw new Error((result && result.error) || `Admin API failed: ${res.status}`);
+    }
+    return result ? result.data : null;
+  }
+
+  // Writes require the server-verified admin session; the public key is read-only.
   async function sbInsert(table, row) {
     cacheClear(table);
-    const rows = await sbRequest('POST', table, { body: row });
+    const rows = await adminWrite({ action: 'insert', collection: table, row });
     return Array.isArray(rows) ? rows[0] : rows;
   }
 
-  // UPDATE a row by id
   async function sbUpdate(table, id, updates) {
     cacheClear(table);
-    const rows = await sbRequest('PATCH', table, {
-      filter: `id=eq.${encodeURIComponent(id)}`,
-      body: updates,
-    });
+    const rows = await adminWrite({ action: 'update', collection: table, id, updates });
     return Array.isArray(rows) ? rows[0] : rows;
   }
 
-  // DELETE a row by id
   async function sbDelete(table, id) {
     cacheClear(table);
-    return sbRequest('DELETE', table, {
-      filter: `id=eq.${encodeURIComponent(id)}`,
-    });
+    return adminWrite({ action: 'delete', collection: table, id });
   }
 
   // ── FIELD NAME MAPPING ──────────────────────────
@@ -276,6 +284,13 @@ const DB = (() => {
     },
   };
 
+  async function getRecentBlogPosts() {
+    const rows = await sbRequest('GET', 'blog', {
+      filter: 'select=id,title,category,date&order=sort_order.asc,created_at.desc&limit=4',
+    }) || [];
+    return rows.map(({ id, title, category, date }) => ({ id, title, category, date }));
+  }
+
   // ── ID GENERATOR ────────────────────────────────
   function newId(prefix) {
     return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
@@ -380,6 +395,42 @@ const DB = (() => {
     });
   }
 
+  async function signedUploadUrl(bucket, path, contentType) {
+    const response = await fetch('/api/admin/upload', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bucket, path, contentType }),
+    });
+    const text = await response.text();
+    const result = text ? JSON.parse(text) : null;
+    if (!response.ok || !result || !result.uploadUrl || !result.publicUrl) {
+      throw new Error((result && result.error) || `Upload authorization failed: ${response.status}`);
+    }
+    return result;
+  }
+
+  function uploadToSignedUrl(uploadUrl, body, contentType, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', uploadUrl);
+      xhr.setRequestHeader('apikey', SUPABASE_KEY);
+      xhr.setRequestHeader('Content-Type', contentType);
+      xhr.setRequestHeader('x-upsert', 'true');
+      if (onProgress) {
+        xhr.upload.onprogress = event => {
+          if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 95));
+        };
+      }
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) resolve();
+        else reject(new Error(`Upload failed: ${xhr.status} — ${xhr.responseText}`));
+      };
+      xhr.onerror = () => reject(new Error('Network error during upload.'));
+      xhr.send(body);
+    });
+  }
+
   // ── SUPABASE STORAGE — IMAGE UPLOAD ─────────────
   // Compresses an image client-side, then uploads it to the "images" storage
   // bucket and returns a lightweight public URL — instead of embedding the
@@ -422,32 +473,8 @@ const DB = (() => {
 
     const ext  = type === 'image/png' ? 'png' : 'webp';
     const path = `images/${Date.now()}-${Math.random().toString(36).slice(2,6)}.${ext}`;
-    const uploadUrl = `${SUPABASE_URL}/storage/v1/object/images/${path}`;
-
-    const publicUrl = await new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', uploadUrl);
-      xhr.setRequestHeader('apikey',        SUPABASE_KEY);
-      xhr.setRequestHeader('Authorization', `Bearer ${SUPABASE_KEY}`);
-      xhr.setRequestHeader('Content-Type',  type);
-      xhr.setRequestHeader('x-upsert',      'true');
-
-      if (onProgress) {
-        xhr.upload.onprogress = e => {
-          if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 95));
-        };
-      }
-
-      xhr.onload = () => {
-        if (xhr.status === 200 || xhr.status === 201) {
-          resolve(`${SUPABASE_URL}/storage/v1/object/public/images/${path}`);
-        } else {
-          reject(new Error(`Upload failed: ${xhr.status} — ${xhr.responseText}`));
-        }
-      };
-      xhr.onerror = () => reject(new Error('Network error during upload.'));
-      xhr.send(blob);
-    });
+    const { uploadUrl, publicUrl } = await signedUploadUrl('images', path, type);
+    await uploadToSignedUrl(uploadUrl, blob, type, onProgress);
 
     if (onProgress) onProgress(100);
     return { url: publicUrl, kb: Math.round(blob.size / 1024) };
@@ -467,39 +494,23 @@ const DB = (() => {
     if (file.size > MAX) throw new Error('File too large. Maximum audio size is 50MB.');
 
     // Build a unique path:  audio/timestamp-filename.ext
-    const ext  = file.name.split('.').pop().toLowerCase() || 'mp3';
+    const extension = file.name.split('.').pop().toLowerCase();
+    const extensionByType = {
+      'audio/mpeg': 'mp3', 'audio/mp3': 'mp3',
+      'audio/wav': 'wav', 'audio/wave': 'wav', 'audio/x-wav': 'wav',
+      'audio/mp4': 'mp4', 'audio/m4a': 'm4a', 'audio/x-m4a': 'm4a',
+      'audio/aac': 'aac', 'audio/ogg': 'ogg', 'audio/flac': 'flac',
+      'audio/x-flac': 'flac', 'audio/webm': 'webm',
+    };
+    const allowedExtensions = ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac', 'webm', 'mp4'];
+    const ext = allowedExtensions.includes(extension)
+      ? extension
+      : extensionByType[file.type];
+    if (!ext) throw new Error('Unsupported audio file extension.');
     const path = `audio/${Date.now()}-${Math.random().toString(36).slice(2,6)}.${ext}`;
 
-    // Upload via Supabase Storage REST API
-    const uploadUrl = `${SUPABASE_URL}/storage/v1/object/audio/${path}`;
-
-    // Use XMLHttpRequest so we can track progress
-    const publicUrl = await new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', uploadUrl);
-      xhr.setRequestHeader('apikey',        SUPABASE_KEY);
-      xhr.setRequestHeader('Authorization', `Bearer ${SUPABASE_KEY}`);
-      xhr.setRequestHeader('Content-Type',  file.type);
-      xhr.setRequestHeader('x-upsert',      'true');
-
-      if (onProgress) {
-        xhr.upload.onprogress = e => {
-          if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 95));
-        };
-      }
-
-      xhr.onload = () => {
-        if (xhr.status === 200 || xhr.status === 201) {
-          // Return the public URL
-          const pub = `${SUPABASE_URL}/storage/v1/object/public/audio/${path}`;
-          resolve(pub);
-        } else {
-          reject(new Error(`Upload failed: ${xhr.status} — ${xhr.responseText}`));
-        }
-      };
-      xhr.onerror = () => reject(new Error('Network error during upload.'));
-      xhr.send(file);
-    });
+    const { uploadUrl, publicUrl } = await signedUploadUrl('audio', path, file.type);
+    await uploadToSignedUrl(uploadUrl, file, file.type, onProgress);
 
     if (onProgress) onProgress(100);
     return publicUrl;
@@ -511,7 +522,7 @@ const DB = (() => {
     video:        makeAPI('video'),
     violin:       makeAPI('violin'),
     competitions: makeAPI('competitions'),
-    blog:         makeAPI('blog'),
+    blog:         { ...makeAPI('blog'), getRecent: getRecentBlogPosts },
     projects:     makeAPI('projects'),
 
     sanitize: { string: sanitizeString, url: sanitizeUrl, tags: sanitizeTags },

@@ -32,19 +32,7 @@ body{background:var(--bg);color:var(--text);display:flex;min-height:100vh;overfl
 .lock-sub{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2rem;}
 .lock-divider{display:flex;align-items:center;gap:.8rem;margin:1.5rem 0;color:var(--text-dim);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;}
 .lock-divider::before,.lock-divider::after{content:'';flex:1;height:1px;background:var(--border);}
-.lock-google-btn{
-  display:flex;align-items:center;justify-content:center;gap:.75rem;
-  width:100%;padding:.85rem 1.2rem;
-  border-radius:100px;
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.15);
-  color:var(--text);font-family:'Tenor Sans',sans-serif;
-  font-size:.82rem;letter-spacing:.06em;
-  cursor:pointer;transition:all .25s;
-  margin-top:.5rem;
-}
-.lock-google-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.25);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
-.lock-google-btn svg{flex-shrink:0;}
+.google-signin-container{display:flex;justify-content:center;min-height:44px;margin-top:.5rem;}
 .lock-err{font-size:.72rem;color:rgba(220,80,80,.85);margin-top:1rem;min-height:1.2rem;text-align:center;line-height:1.5;}
 .lock-hint{font-size:.62rem;color:var(--text-dim);margin-top:1.5rem;letter-spacing:.05em;line-height:1.6;}
 /* User info chip in sidebar */
@@ -366,16 +354,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
     <div class="lock-logo">B<span>.</span> Admin</div>
     <div class="lock-sub">Content Management System</div>
 
-    <!-- Google Sign-In button -->
-    <button class="lock-google-btn" id="googleSignInBtn" onclick="startGoogleAuth()">
-      <svg width="20" height="20" viewBox="0 0 48 48">
-        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.8 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/>
-        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.6 8.4 6.3 14.7z"/>
-        <path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.9 13.4-5.1l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.3 0-9.6-3.2-11.3-7.8L6 33.2C9.2 39.5 16 44 24 44z"/>
-        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.2 5.2C41.4 36.1 44 30.5 44 24c0-1.2-.1-2.4-.4-3.5z"/>
-      </svg>
-      Sign in with Google
-    </button>
+    <div id="googleSignInBtn" class="google-signin-container"></div>
 
     <div class="lock-err" id="lockErr"></div>
     <div class="lock-hint">Only authorised accounts can access this admin panel.</div>
@@ -458,60 +437,12 @@ tr:hover td{background:rgba(255,255,255,.02);}
 <script>
 'use strict';
 
-// ══════════════════════════════════════════════════
-//  GOOGLE OAUTH AUTHENTICATION
-//  ─────────────────────────────────────────────────
-//  Uses Google Identity Services (GIS) one-tap / popup.
-//  Only the email below can access admin.
-//  To change: update ALLOWED_EMAIL.
-// ══════════════════════════════════════════════════
-
-const ALLOWED_EMAIL = 'bavlybadr52@gmail.com'; // ← Your Gmail address
-const SESSION_KEY   = 'bavly_gauth_v1';
-const SESSION_TTL   = 8 * 60 * 60 * 1000; // 8 hours
-
-// ── Google Cloud OAuth Client ID ──────────────────
-// Created for bavlybad52@gmail.com
-// Authorised JS origins: your-domain.com + localhost
-// To change: go to console.cloud.google.com → Credentials
-// ─────────────────────────────────────────────────────────────────────────────
-// SETUP REQUIRED: Replace with your Google Cloud OAuth 2.0 Client ID
-//
-// How to get your Client ID (takes ~3 minutes):
-//   1. Go to https://console.cloud.google.com/
-//   2. Create a project → APIs & Services → Credentials
-//   3. Create OAuth 2.0 Client ID → Web application
-//   4. Add your domain to "Authorised JavaScript origins"
-//      e.g. https://yourdomain.com  AND  http://localhost (for testing)
-//   5. Copy the Client ID and paste it below
-//   6. Also set ALLOWED_EMAIL above to your Gmail address
-//
-// NOTE: The Supabase anon key in db.js is safe to be public — it only
-//       allows reads. Writes are protected by Supabase Row Level Security.
-// ─────────────────────────────────────────────────────────────────────────────
+// Google Identity Services provides an ID token. The API verifies it and
+// enforces ADMIN_EMAIL; this client ID must match GOOGLE_CLIENT_ID on Vercel.
 const GOOGLE_CLIENT_ID = '580491951193-qtjn2uve5526o48aga92moeerbaj6g3i.apps.googleusercontent.com';
 
 const lockScreen = document.getElementById('lockScreen');
 const lockErr    = document.getElementById('lockErr');
-
-// ── Session helpers ────────────────────────────────
-function sessionGet() {
-  try {
-    const s = sessionStorage.getItem(SESSION_KEY);
-    if (!s) return null;
-    const d = JSON.parse(s);
-    if ((Date.now() - d.ts) > SESSION_TTL) { sessionStorage.removeItem(SESSION_KEY); return null; }
-    return d;
-  } catch { return null; }
-}
-
-function sessionSet(user) {
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify({ ...user, ts: Date.now() }));
-}
-
-function sessionClear() {
-  sessionStorage.removeItem(SESSION_KEY);
-}
 
 // ── Unlock & show admin UI ─────────────────────────
 function unlock(user) {
@@ -534,104 +465,86 @@ function unlock(user) {
 }
 
 // ── Check existing session on page load ────────────
-const _session = sessionGet();
-if (_session) {
-  unlock(_session);
-}
-
-// ── Start Google sign-in popup ─────────────────────
-function startGoogleAuth() {
-  const btn = document.getElementById('googleSignInBtn');
-  if (btn) { btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = 'Opening Google…'; }
-
-  // Wait for GIS library to be ready
-  // Guard: prompt setup if Client ID is not configured
-  if (GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
-    showLockErr('⚠ Admin not configured yet. See the SETUP REQUIRED comment in admin.html to add your Google Client ID.');
-    if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = googleBtnHTML(); }
-    return;
-  }
-
-  const tryInit = (attempts = 0) => {
-    if (typeof google === 'undefined' || !google.accounts) {
-      if (attempts > 30) {
-        showLockErr('Google sign-in failed to load. Check your internet connection.');
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = googleBtnHTML(); }
-        return;
-      }
-      setTimeout(() => tryInit(attempts + 1), 200);
-      return;
-    }
-
-    google.accounts.oauth2.initTokenClient({
-      client_id: GOOGLE_CLIENT_ID,
-      scope: 'openid email profile',
-      callback: handleGoogleToken,
-    }).requestAccessToken();
-  };
-
-  tryInit();
-}
-
-// Restore button HTML
-function googleBtnHTML() {
-  return `<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.8 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.6 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.9 13.4-5.1l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.3 0-9.6-3.2-11.3-7.8L6 33.2C9.2 39.5 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.2 5.2C41.4 36.1 44 30.5 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg> Sign in with Google`;
-}
-
-// ── Handle token → fetch user info → verify email ──
-async function handleGoogleToken(tokenResponse) {
-  const btn = document.getElementById('googleSignInBtn');
-
-  if (tokenResponse.error) {
-    showLockErr(tokenResponse.error === 'access_denied'
-      ? 'Sign-in was cancelled.'
-      : 'Google sign-in failed. Please try again.');
-    if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = googleBtnHTML(); }
-    return;
-  }
-
-  try {
-    // Fetch the user's profile from Google
-    const res  = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-      headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
-    });
-    const user = await res.json();
-
-    if (!user.email) throw new Error('Could not retrieve email from Google.');
-
-    if (user.email.toLowerCase() !== ALLOWED_EMAIL.toLowerCase()) {
-      showLockErr(`Access denied. This admin is only accessible to ${ALLOWED_EMAIL}.`);
-      if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = googleBtnHTML(); }
-      return;
-    }
-
-    // Authorised — save session and unlock
-    sessionSet({
-      email:   user.email,
-      name:    user.name    || user.email,
-      picture: user.picture || null,
-    });
-    unlock({ email: user.email, name: user.name, picture: user.picture });
-
-  } catch (err) {
-    showLockErr('Sign-in error: ' + (err.message || 'Please try again.'));
-    if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = googleBtnHTML(); }
-  }
-}
+restoreAdminSession();
 
 function showLockErr(msg) {
   if (lockErr) { lockErr.textContent = msg; }
 }
 
+async function handleGoogleCredential(credentialResponse) {
+  try {
+    const response = await fetch('/api/admin/session', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential: credentialResponse.credential }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Google sign-in failed.');
+    unlock(result.user);
+  } catch (error) {
+    showLockErr(error.message || 'Google sign-in failed. Please try again.');
+  }
+}
+
+function initializeGoogleSignIn(attempts = 0) {
+  const container = document.getElementById('googleSignInBtn');
+  if (!container) return;
+  if (GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
+    showLockErr('Google sign-in is not configured for this deployment.');
+    return;
+  }
+  if (!window.google?.accounts?.id) {
+    if (attempts >= 30) {
+      showLockErr('Google sign-in could not load. Check your connection and try again.');
+      return;
+    }
+    setTimeout(() => initializeGoogleSignIn(attempts + 1), 200);
+    return;
+  }
+
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleCredential,
+    auto_select: false,
+  });
+  google.accounts.id.renderButton(container, {
+    type: 'standard',
+    theme: 'filled_black',
+    size: 'large',
+    shape: 'pill',
+    text: 'signin_with',
+    width: 320,
+  });
+}
+
+async function restoreAdminSession() {
+  try {
+    const response = await fetch('/api/admin/session', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    if (response.status === 401) return;
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Session verification failed.');
+    unlock(result.user);
+  } catch {
+    showLockErr('Admin authentication is temporarily unavailable.');
+  }
+}
+
+initializeGoogleSignIn();
+
 // ── Sign out ───────────────────────────────────────
 document.getElementById('lockBtn').addEventListener('click', e => {
   e.preventDefault();
-  sessionClear();
-  // Revoke Google token if GIS is available
-  if (typeof google !== 'undefined' && google.accounts?.oauth2) {
-    google.accounts.oauth2.revoke(ALLOWED_EMAIL, () => {});
-  }
-  window.location.reload();
+  fetch('/api/admin/session', {
+    method: 'DELETE',
+    credentials: 'same-origin',
+  }).then(response => {
+    if (!response.ok) throw new Error('Sign out failed.');
+    window.location.reload();
+  }).catch(error => toast(error.message, 'error'));
 });
 
 // ── STATE ──

@@ -99,8 +99,8 @@ create table if not exists blog (
 );
 
 -- ════════════════════════════════════════════════
--- ENABLE PUBLIC READ (anon can read everything)
--- Admin writes are protected by your PIN in the browser
+-- PUBLIC READ / SERVER-ONLY WRITES
+-- Admin writes go through the authenticated Vercel API.
 -- ════════════════════════════════════════════════
 
 alter table design       enable row level security;
@@ -110,7 +110,20 @@ alter table projects     enable row level security;
 alter table competitions enable row level security;
 alter table blog         enable row level security;
 
--- Allow anon (public visitors) to READ all rows
+drop policy if exists "Anon write design" on design;
+drop policy if exists "Anon write video" on video;
+drop policy if exists "Anon write violin" on violin;
+drop policy if exists "Anon write projects" on projects;
+drop policy if exists "Anon write competitions" on competitions;
+drop policy if exists "Anon write blog" on blog;
+
+drop policy if exists "Public read design" on design;
+drop policy if exists "Public read video" on video;
+drop policy if exists "Public read violin" on violin;
+drop policy if exists "Public read projects" on projects;
+drop policy if exists "Public read competitions" on competitions;
+drop policy if exists "Public read blog" on blog;
+
 create policy "Public read design"       on design       for select using (true);
 create policy "Public read video"        on video        for select using (true);
 create policy "Public read violin"       on violin       for select using (true);
@@ -118,13 +131,10 @@ create policy "Public read projects"     on projects     for select using (true)
 create policy "Public read competitions" on competitions for select using (true);
 create policy "Public read blog"         on blog         for select using (true);
 
--- Allow anon to INSERT, UPDATE, DELETE (admin panel is PIN-protected in the browser)
-create policy "Anon write design"       on design       for all using (true) with check (true);
-create policy "Anon write video"        on video        for all using (true) with check (true);
-create policy "Anon write violin"       on violin       for all using (true) with check (true);
-create policy "Anon write projects"     on projects     for all using (true) with check (true);
-create policy "Anon write competitions" on competitions for all using (true) with check (true);
-create policy "Anon write blog"         on blog         for all using (true) with check (true);
+revoke insert, update, delete on design, video, violin, projects, competitions, blog
+  from anon, authenticated;
+grant select on design, video, violin, projects, competitions, blog
+  to anon, authenticated;
 
 -- ════════════════════════════════════════════════
 -- OPTIONAL: Seed data (delete if you want a clean start)
@@ -186,9 +196,22 @@ on conflict (id) do nothing;
 
 
 -- ════════════════════════════════════════════════
--- AUDIO STORAGE BUCKET
+-- PUBLIC IMAGE AND AUDIO STORAGE BUCKETS
 -- Run this in Supabase Dashboard → SQL Editor
 -- ════════════════════════════════════════════════
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'images',
+  'images',
+  true,
+  10485760,
+  array['image/jpeg','image/png','image/webp']
+)
+on conflict (id) do update
+set public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
 
 -- Create the "audio" storage bucket (public = anyone can read the files)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -201,19 +224,22 @@ values (
         'audio/mp4','audio/m4a','audio/x-m4a','audio/aac',
         'audio/ogg','audio/flac','audio/x-flac','audio/webm']
 )
-on conflict (id) do nothing;
+on conflict (id) do update
+set public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
 
--- Allow anyone (anon) to read audio files (public playback)
+drop policy if exists "Anon upload audio" on storage.objects;
+drop policy if exists "Anon delete audio" on storage.objects;
+drop policy if exists "Anon upload images" on storage.objects;
+drop policy if exists "Anon delete images" on storage.objects;
+drop policy if exists "Public read audio" on storage.objects;
+drop policy if exists "Public read images" on storage.objects;
+
 create policy "Public read audio"
   on storage.objects for select
   using ( bucket_id = 'audio' );
 
--- Allow anon to upload audio files (admin panel is PIN-protected in browser)
-create policy "Anon upload audio"
-  on storage.objects for insert
-  with check ( bucket_id = 'audio' );
-
--- Allow anon to delete audio files (for replacing tracks in admin)
-create policy "Anon delete audio"
-  on storage.objects for delete
-  using ( bucket_id = 'audio' );
+create policy "Public read images"
+  on storage.objects for select
+  using ( bucket_id = 'images' );
