@@ -26,8 +26,9 @@
 
 /* ═══ VIDEO GRID ═══ */
 .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-.vc{border-radius:18px;overflow:hidden;background:var(--glass-deep);border:1px solid var(--border);cursor:pointer;transition:border-color .4s,transform .4s,box-shadow .4s;display:flex;flex-direction:column;}
+.vc{border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--border);cursor:pointer;transition:border-color .35s,transform .35s,box-shadow .35s;display:flex;flex-direction:column;}
 .vc:hover{border-color:var(--border-gold);transform:translateY(-7px);box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.vc:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px;box-shadow:0 0 0 6px rgba(201,169,110,.14);}
 
 /* Featured first card spans full width */
 .vc:first-child{grid-column:1/-1;flex-direction:row;}
@@ -379,7 +380,7 @@ async function init() {
       ? `<img src="${escAttr(v.thumbnail)}" alt="${escAttr(v.title)}">`
       : `<div class="vc-ph"><div class="vc-ph-icon">🎬</div><div class="vc-ph-txt">No thumbnail</div></div>`;
 
-    return `<article class="vc" onclick="openLightbox(${i})">
+    return `<article class="vc" data-video-idx="${i}" role="button" tabindex="0" aria-label="Play video: ${escAttr(v.title)}" onclick="openLightbox(${i})">
       <div class="vc-thumb">
         ${thumb}
         <div class="vc-thumb-grad"></div>
@@ -399,6 +400,13 @@ async function init() {
       </div>
     </article>`;
   }).join('');
+  el.onkeydown = e => {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    const card = e.target.closest('.vc[role="button"]');
+    if (!card) return;
+    e.preventDefault();
+    openLightbox(Number.parseInt(card.dataset.videoIdx, 10));
+  };
 }
 
 init();

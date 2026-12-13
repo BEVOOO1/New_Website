@@ -518,11 +518,15 @@ body {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
+  opacity: 1;
+  transform: none;
   transition: opacity var(--anim-dur) ease, transform var(--anim-dur) ease;
 }
-.reveal.visible { opacity: 1; transform: none; }
+.reveal-enabled .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-enabled .reveal.visible { opacity: 1; transform: none; }
 
 /* Ensure images display normally by default */
 img { opacity: 1; }
@@ -1010,31 +1014,6 @@ img.lazy-img.loaded {
 
 /* cursor light: handled in new nav block */
 
-/* ── Remove old broken glass-card hover that conflicts ── */
-.glass-card {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: all 0.4s var(--anim-ease);
-  position: relative;
-  overflow: hidden;
-}
-.glass-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
-  pointer-events: none;
-}
-.glass-card:hover {
-  border-color: var(--border-gold);
-  transform: translateY(-5px);
-  background: var(--glass-hover);
-  box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,169,110,0.14);
-}
-
 /* ════════════════════════════════════════════════════════
    NAV — LIQUID GLASS PILL  (clean rebuild)
    Approach: original nav-links styling stays.
@@ -1164,4 +1143,77 @@ img.lazy-img.loaded {
     transparent 100%
   );
   background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* ── REFINED INTERACTION STATES ── */
+.btn-gold,
+.btn-ghost {
+  min-height: 48px;
+  justify-content: center;
+  transition: transform 0.2s var(--anim-ease), box-shadow 0.25s, background 0.25s, border-color 0.25s, color 0.25s;
+}
+.btn-gold { box-shadow: 0 6px 24px rgba(201,169,110,0.15); }
+.btn-ghost { color: var(--gold-light); }
+.btn-gold:active,
+.btn-ghost:active,
+.filter-btn:active,
+.p-view-btn:active,
+.action-btn:active,
+.btn-add:active {
+  transform: translateY(1px) scale(.98);
+}
+.filter-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-gold:focus-visible,
+.btn-ghost:focus-visible,
+.work-card:focus-visible,
+.recent-card:focus-visible,
+.blog-card:focus-visible,
+.design-card[role="button"]:focus-visible,
+.p-view-btn:focus-visible,
+.filter-btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(201,169,110,0.14);
+}
+.work-card,
+.recent-card,
+.blog-card,
+.design-card,
+.project-card,
+.comp-card,
+.learned-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none), (pointer: coarse) {
+  body .work-card:hover,
+  body .recent-card:hover,
+  body .blog-card:hover,
+  body .design-card:hover,
+  body .project-card:hover,
+  body .comp-card:hover,
+  body .learned-card:hover,
+  body .vc:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  body .work-card:hover .wc-bg,
+  body .design-card:hover .dc-thumb img,
+  body .vc:hover .vc-thumb img {
+    transform: none;
+  }
+  body .work-card:hover .wc-icon {
+    transform: translate(-50%,-55%);
+  }
+  body .blog-card .bc-read { opacity: 1; }
+  body .design-card .dc-overlay { opacity: 1; }
+  body .vc .vc-play { background: rgba(7,8,15,.28); }
+  body .vc .vc-play-ring { opacity: 1; transform: scale(1); }
+  body .project-card .p-icon-col,
+  body .comp-card .comp-icon-col { background: var(--glass); }
 }

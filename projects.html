@@ -23,8 +23,9 @@
 @keyframes pd{from{transform:translate(0,0);}to{transform:translate(35px,25px);}}
 
 /* ── PROJECT CARD (list view) ── */
-.project-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--glass-deep);transition:all .45s cubic-bezier(.23,1,.32,1);margin-bottom:2rem;cursor:pointer;}
+.project-card{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:border-color .35s,box-shadow .35s,background .35s;margin-bottom:2rem;cursor:pointer;}
 .project-card:hover{border-color:var(--border-gold);box-shadow:0 30px 90px rgba(0,0,0,.5);}
+.project-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px;box-shadow:0 0 0 6px rgba(201,169,110,.14);}
 
 .p-header{display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid var(--border);}
 .p-icon-col{display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:var(--glass);border-right:1px solid var(--border);padding:2rem 0;transition:background .3s;}
@@ -59,7 +60,7 @@
 .p-strip-more-num{font-size:1.1rem;}
 .p-strip-more-txt{font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;}
 
-.p-view-btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Tenor Sans',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim);border:1px solid var(--border-gold);padding:.5rem 1.2rem;border-radius:8px;transition:all .25s;background:rgba(212,175,120,.04);cursor:pointer;}
+.p-view-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Tenor Sans',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);border:1px solid var(--border-gold);padding:.55rem 1.2rem;min-height:44px;border-radius:100px;transition:all .25s;background:rgba(212,175,120,.06);cursor:pointer;}
 .p-view-btn:hover{color:var(--gold);background:rgba(212,175,120,.1);}
 
 /* ── PROJECT MODAL ── */
@@ -317,7 +318,7 @@ async function init() {
     const hasLinks = (p.links?.github||p.links?.live||p.links?.demo||(p.pdfs||[]).length||(p.extraLinks||[]).length);
     const statusClass = p.status||'complete';
 
-    return `<div class="project-card" data-proj="${idx}">
+    return `<div class="project-card" data-proj="${idx}" role="group" tabindex="0" aria-label="Project details for ${escAttr(p.title)}. Press Enter to open.">
       <div class="p-header">
         <div class="p-icon-col">${p.icon||'⚙️'}</div>
         <div class="p-header-info">
@@ -364,6 +365,13 @@ async function init() {
       openProject(projIdx);
     }
   });
+  el.onkeydown = e => {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    const card = e.target.closest('.project-card[role="group"]');
+    if (!card || e.target.closest('button, a, .p-strip-thumb')) return;
+    e.preventDefault();
+    openProject(Number.parseInt(card.dataset.proj, 10));
+  };
 }
 init();
 </script>

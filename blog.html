@@ -21,18 +21,20 @@
 .hero-orb-bl{width:600px;height:600px;background:radial-gradient(circle,rgba(180,140,255,.08) 0%,transparent 70%);top:-120px;right:-80px;animation:bld 16s ease-in-out infinite alternate;}
 @keyframes bld{from{transform:translate(0,0);}to{transform:translate(28px,18px);}}
 .blog-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;position:relative;z-index:2;}
-.blog-card{background:var(--glass-deep);border:1px solid var(--border);border-radius:var(--radius-md);padding:2rem;transition:all .4s cubic-bezier(.23,1,.32,1);cursor:pointer;text-decoration:none;display:block;}
+.blog-card{background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--border);border-radius:var(--radius-md);padding:2rem;transition:transform .35s cubic-bezier(.23,1,.32,1),border-color .35s,box-shadow .35s,background .35s;cursor:pointer;text-decoration:none;display:block;}
 .blog-card:hover{border-color:var(--border-gold);transform:translateY(-5px);box-shadow:0 24px 70px rgba(0,0,0,.45);background:var(--glass);}
 .blog-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
 .bc-cat{font-family:'Tenor Sans',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;}
 .bc-cat::before{content:'';width:16px;height:1px;background:var(--gold);}
 .bc-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;line-height:1.3;color:var(--text);margin-bottom:.6rem;}
 .blog-card.featured .bc-title{font-size:1.8rem;}
-.bc-excerpt{font-family:'Tenor Sans',sans-serif;font-size:.8rem;line-height:1.8;color:var(--text-dim);margin-bottom:1.2rem;}
+.bc-excerpt{font-family:'Tenor Sans',sans-serif;font-size:.8rem;line-height:1.8;color:var(--text-dim);margin-bottom:1.2rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;}
+.blog-card.featured .bc-excerpt{-webkit-line-clamp:5;}
 .bc-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
 .bc-date{font-size:.68rem;letter-spacing:.08em;color:var(--text-dim);}
 .bc-read{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s;}
 .blog-card:hover .bc-read{opacity:1;}
+.blog-card:focus-visible .bc-read{opacity:1;}
 .bc-tags{display:flex;gap:.4rem;flex-wrap:wrap;}
 .post-reader{max-width:740px;margin:0 auto;position:relative;z-index:2;}
 .post-header{margin-bottom:3rem;}

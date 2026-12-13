@@ -264,6 +264,11 @@
 function initReveal() {
   const els = document.querySelectorAll('.reveal:not(.revealed)');
   if (!els.length) return;
+  if (typeof IntersectionObserver !== 'function') {
+    els.forEach(el => el.classList.add('visible', 'revealed'));
+    return;
+  }
+  document.documentElement.classList.add('reveal-enabled');
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {

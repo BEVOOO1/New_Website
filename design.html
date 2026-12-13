@@ -23,12 +23,12 @@
 .hero-orb-2{width:350px;height:350px;background:radial-gradient(circle,rgba(212,175,120,.07) 0%,transparent 70%);bottom:0;left:20%;animation:dd 10s ease-in-out infinite alternate-reverse;}
 @keyframes dd{from{transform:translate(0,0);}to{transform:translate(25px,20px);}}
 
-.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:3rem;position:relative;z-index:2;}
-.filter-btn{padding:.5rem 1.3rem;border-radius:100px;border:1px solid var(--border);background:var(--glass);color:var(--text-muted);font-family:'Tenor Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;backdrop-filter:blur(10px);}
+.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem;position:relative;z-index:2;}
+.filter-btn{padding:.55rem 1.2rem;border-radius:100px;border:1px solid var(--border);background:var(--glass);color:var(--text-muted);font-family:'Tenor Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;backdrop-filter:blur(10px);}
 .filter-btn:hover,.filter-btn.active{border-color:var(--border-gold);color:var(--gold);background:rgba(212,175,120,.08);}
 
 .design-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;z-index:2;}
-.design-card{border-radius:var(--radius-md);overflow:hidden;background:var(--glass-deep);border:1px solid var(--border);transition:all .45s cubic-bezier(.23,1,.32,1);cursor:pointer;}
+.design-card{border-radius:var(--radius-md);overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--border);transition:transform .35s cubic-bezier(.23,1,.32,1),border-color .35s,box-shadow .35s;cursor:pointer;}
 .design-card:hover{border-color:var(--border-gold);transform:translateY(-6px);box-shadow:0 28px 80px rgba(0,0,0,.55);}
 .design-card.featured{grid-column:span 2;}
 
@@ -43,6 +43,8 @@
 
 .dc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,15,.88) 0%,rgba(7,8,15,.2) 60%,transparent 100%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.4rem;}
 .design-card:hover .dc-overlay{opacity:1;}
+.design-card[role="button"]:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px;box-shadow:0 0 0 6px rgba(201,169,110,.14);}
+.design-card[role="button"]:focus-visible .dc-overlay{opacity:1;}
 .dc-view-label{font-family:'Tenor Sans',sans-serif;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
 .dc-view-icon{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(212,175,120,.4);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--gold);}
 
@@ -242,7 +244,7 @@ function renderGallery() {
          </div>`
       : `<div class="dc-thumb-ph"><div class="dc-ph-icon">🎨</div><div class="dc-ph-hint">Add image in admin</div></div>`;
 
-    return `<div class="design-card${isFeatured?' featured':''}" data-img-idx="${clickable?imgIdx:'-1'}" style="${!clickable?'cursor:default':''}">
+    return `<div class="design-card${isFeatured?' featured':''}" data-img-idx="${clickable?imgIdx:'-1'}" ${clickable?`role="button" tabindex="0" aria-label="Open ${escAttr(item.title)} image"`:''} style="${!clickable?'cursor:default':''}">
       <div class="dc-thumb">${thumbContent}</div>
       <div class="dc-info">
         <div class="dc-cat">${sanitizeHTML(item.category||'Design')}</div>
@@ -265,6 +267,15 @@ function renderGallery() {
     if (!card) return;
     const imgIdx = parseInt(card.dataset.imgIdx);
     if (isNaN(imgIdx) || imgIdx < 0) return;
+    openLightbox(withImages, imgIdx);
+  };
+  el.onkeydown = e => {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    const card = e.target.closest('.design-card[role="button"]');
+    if (!card) return;
+    const imgIdx = Number.parseInt(card.dataset.imgIdx, 10);
+    if (!Number.isInteger(imgIdx) || imgIdx < 0) return;
+    e.preventDefault();
     openLightbox(withImages, imgIdx);
   };
 }
