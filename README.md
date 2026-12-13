@@ -11,6 +11,7 @@ using the admin panel in production.
 | File | Purpose |
 |------|---------|
 | `index.html` | Homepage with animated canvas background |
+| `about.html` | About page with verified portfolio information |
 | `design.html` | Church design gallery with lightbox & skeletons |
 | `video.html` | Video works — full-screen modal player |
 | `violin.html` | Violin performances — full-screen music player with Canvas visualizer |
