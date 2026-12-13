@@ -454,23 +454,27 @@ body {
   transition: color 0.2s;
 }
 .footer-links a:hover { color: var(--gold); }
-.footer-admin-btn {
-  font-family: 'Tenor Sans', sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.9rem;
-  border-radius: 100px;
-  border: 1px solid rgba(212,175,120,0.2);
-  color: var(--gold-dim);
-  text-decoration: none;
-  transition: all 0.3s;
-  background: rgba(212,175,120,0.04);
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1200;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border-gold);
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
 }
-.footer-admin-btn:hover {
-  border-color: var(--border-gold);
-  color: var(--gold);
-  background: rgba(212,175,120,0.08);
+.skip-link:focus { transform: translateY(0); }
+.noscript-note {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  background: var(--glass-deep);
+  line-height: 1.6;
 }
 
 /* ── TAG PILL ── */

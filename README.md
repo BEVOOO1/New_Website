@@ -21,6 +21,8 @@ using the admin panel in production.
 | `shared.css` | Global design system |
 | `shared.js` | Canvas, nav, reveal, lazy loading, utilities |
 | `db.js` | Supabase REST layer + image compression + 30s cache |
+| `robots.txt` | Crawler rules; keeps the admin route out of discovery |
+| `sitemap.xml` | Clean public URLs for search engines |
 
 ---
 
@@ -139,6 +141,11 @@ key. Supabase RLS and table grants must be updated by running
 ---
 
 ## 🔒 Security Summary
+
+The admin page is intentionally omitted from public navigation. Open `/admin`
+directly when needed; the path is not a security control. Google authentication
+and the protected server API enforce access, while `noindex` and `robots.txt`
+are crawler hygiene only.
 
 | Layer | How |
 |-------|-----|

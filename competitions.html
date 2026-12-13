@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07080f">
 <meta property="og:title" content="Competitions — Bavly Badr">
-<meta property="og:description" content="ICEF, NASA and other competition achievements by Bavly Badr.">
+<meta property="og:description" content="Competition and initiative record by Bavly Badr.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bavlybadr.vercel.app/competitions.html">
+<meta property="og:url" content="https://bavlybadr.vercel.app/competitions">
+<link rel="canonical" href="https://bavlybadr.vercel.app/competitions">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Competitions and initiatives by Bavly Badr — ICEF, NASA challenges, and more.">
+<meta name="description" content="Competition and initiative record by Bavly Badr, with project details and outcomes.">
 <title>Competitions — Bavly Badr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,25 +43,27 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas><div class="grain"></div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <nav class="nav" id="main-nav"><div class="nav-inner">
-  <a href="index.html" class="nav-logo">B<span>.</span></a>
+  <a href="/" class="nav-logo">B<span>.</span></a>
   <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="design.html">Design</a>
-      <a href="video.html">Video</a>
-      <a href="violin.html">Violin</a>
-      <a href="projects.html">Projects</a>
-      <a href="competitions.html" class="active">Competitions</a>
-      <a href="blog.html">Blog</a>
+      <a href="/">Home</a>
+      <a href="/design">Design</a>
+      <a href="/video">Video</a>
+      <a href="/violin">Violin</a>
+      <a href="/projects">Projects</a>
+      <a href="/competitions" class="active">Competitions</a>
+      <a href="/blog">Blog</a>
     </div>
-  <button class="nav-menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a><a href="design.html">Design</a><a href="video.html">Video</a>
-  <a href="violin.html">Violin</a><a href="projects.html">Projects</a><a href="competitions.html">Competitions</a>
-  <a href="blog.html">Blog</a>
+  <a href="/">Home</a><a href="/design">Design</a><a href="/video">Video</a>
+  <a href="/violin">Violin</a><a href="/projects">Projects</a><a href="/competitions">Competitions</a>
+  <a href="/blog">Blog</a>
 </div>
+<main id="main-content" tabindex="-1">
 <section class="page-hero"><div class="page-hero-bg"><div class="page-hero-orb hero-orb-c"></div></div>
   <div class="wrapper">
     <div class="section-label" style="animation:fadeUp .6s ease both;">Engagement</div>
@@ -71,15 +74,15 @@
 <div class="divider"></div>
 <section style="padding:5rem 0 8rem;"><div class="wrapper">
   <div class="section-label reveal">Competition Record</div>
-  <div id="comp-list" class="reveal"></div>
+  <div id="comp-list" class="reveal"><noscript><p class="noscript-note">The competition record requires JavaScript to load.</p></noscript></div>
   <div id="learned-section"></div>
 </div></section>
+</main>
 <footer class="footer"><div class="wrapper footer-inner">
   <span class="footer-name">Bavly Badr</span>
-  <span class="footer-copy" id="footer-year">© <span id="yr"></span> · BEVO copyright reserved</span>
+  <span class="footer-copy" id="footer-year">© <span id="yr"></span> Bavly Badr. All rights reserved.</span>
   <div class="footer-links">
-    <a href="https://github.com/BEVOOO1" target="_blank">GitHub</a>
-    <a href="admin.html" class="footer-admin-btn">⚙ Admin</a>
+    <a href="https://github.com/BEVOOO1" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </div></footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
@@ -92,7 +95,7 @@ async function init() {
   if (!items.length) {
     listEl.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-dim);">
       <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">🏆</div>
-      <div style="font-size:.82rem;">No competitions yet. <a href="admin.html" style="color:var(--gold);">Add some in Admin →</a></div>
+      <div style="font-size:.82rem;">No competition entries published yet.</div>
     </div>`; return;
   }
   listEl.innerHTML = items.map(c=>`

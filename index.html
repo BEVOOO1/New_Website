@@ -6,7 +6,8 @@
 <meta property="og:title" content="Bavly Badr — Portfolio">
 <meta property="og:description" content="Computer Engineering student, church designer, video editor, and violinist.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bavlybadr.vercel.app/index.html">
+<meta property="og:url" content="https://bavlybadr.vercel.app/">
+<link rel="canonical" href="https://bavlybadr.vercel.app/">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Bavly Badr — Computer Engineering student, church designer, video editor, and violinist. Portfolio of software projects, creative design, and music.">
@@ -129,41 +130,43 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
-<div class="grain"></div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">B<span>.</span></a>
+    <a href="/" class="nav-logo">B<span>.</span></a>
     <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="design.html">Design</a>
-      <a href="video.html">Video</a>
-      <a href="violin.html">Violin</a>
-      <a href="projects.html">Projects</a>
-      <a href="competitions.html">Competitions</a>
-      <a href="blog.html">Blog</a>
+      <a href="/" class="active">Home</a>
+      <a href="/design">Design</a>
+      <a href="/video">Video</a>
+      <a href="/violin">Violin</a>
+      <a href="/projects">Projects</a>
+      <a href="/competitions">Competitions</a>
+      <a href="/blog">Blog</a>
     </div>
     <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a><a href="design.html">Design</a><a href="video.html">Video</a>
-  <a href="violin.html">Violin</a><a href="projects.html">Projects</a>
-  <a href="competitions.html">Competitions</a><a href="blog.html">Blog</a>
+  <a href="/">Home</a><a href="/design">Design</a><a href="/video">Video</a>
+  <a href="/violin">Violin</a><a href="/projects">Projects</a>
+  <a href="/competitions">Competitions</a><a href="/blog">Blog</a>
 </div>
 
+<main id="main-content" tabindex="-1">
 <section class="hero">
   <div class="hero-shape hs1"></div><div class="hero-shape hs2"></div><div class="hero-shape hs3"></div>
   <div class="wrapper">
     <div class="hero-inner">
       <div style="animation:fadeUp .9s ease both;">
-        <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Portfolio · 2025</span></div>
+        <div class="hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Portfolio</span></div>
         <h1 class="hero-name">Bavly<br>Badr</h1>
         <p class="hero-sub">Engineer, Designer &amp; Musician</p>
         <p class="hero-desc">A computer engineering student who builds software systems, designs for his church community, edits cinematic video, and plays violin.</p>
         <div class="hero-cta-row">
-          <a href="projects.html" class="btn-gold">View Projects</a>
-          <a href="design.html" class="btn-ghost">See Creative Work</a>
+          <a href="/projects" class="btn-gold">View Projects</a>
+          <a href="/design" class="btn-ghost">See Creative Work</a>
         </div>
       </div>
       <div>
@@ -193,27 +196,27 @@
     <div class="section-label reveal">Explore My Work</div>
     <h2 class="section-title reveal" style="margin-bottom:2.5rem">Five Disciplines.<br><em>One Vision.</em></h2>
     <div class="work-grid">
-      <a href="design.html" class="work-card wc1 reveal"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🎨</div><div class="wc-info"><div class="wc-title">Design</div><div class="wc-sub">Church Posts</div></div></a>
-      <a href="video.html" class="work-card wc2 reveal" style="transition-delay:.08s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🎬</div><div class="wc-info"><div class="wc-title">Video</div><div class="wc-sub">Editing · Motion</div></div></a>
-      <a href="violin.html" class="work-card wc3 reveal" style="transition-delay:.16s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🎻</div><div class="wc-info"><div class="wc-title">Violin</div><div class="wc-sub">Performance</div></div></a>
-      <a href="projects.html" class="work-card wc4 reveal" style="transition-delay:.24s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">⚙️</div><div class="wc-info"><div class="wc-title">Projects</div><div class="wc-sub">Software</div></div></a>
-      <a href="competitions.html" class="work-card wc5 reveal" style="transition-delay:.32s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🏆</div><div class="wc-info"><div class="wc-title">Competitions</div><div class="wc-sub">ICEF · NASA</div></div></a>
+      <a href="/design" class="work-card wc1 reveal"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🎨</div><div class="wc-info"><div class="wc-title">Design</div><div class="wc-sub">Church Posts</div></div></a>
+      <a href="/video" class="work-card wc2 reveal" style="transition-delay:.08s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🎬</div><div class="wc-info"><div class="wc-title">Video</div><div class="wc-sub">Editing · Motion</div></div></a>
+      <a href="/violin" class="work-card wc3 reveal" style="transition-delay:.16s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🎻</div><div class="wc-info"><div class="wc-title">Violin</div><div class="wc-sub">Performance</div></div></a>
+      <a href="/projects" class="work-card wc4 reveal" style="transition-delay:.24s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">⚙️</div><div class="wc-info"><div class="wc-title">Projects</div><div class="wc-sub">Software</div></div></a>
+      <a href="/competitions" class="work-card wc5 reveal" style="transition-delay:.32s"><div class="wc-bg"></div><div class="wc-orb"></div><div class="wc-icon">🏆</div><div class="wc-info"><div class="wc-title">Competitions</div><div class="wc-sub">Challenges · Initiatives</div></div></a>
     </div>
     <div style="margin-top:5rem">
       <div class="section-label reveal">Latest Writing</div>
       <h2 class="section-title reveal" style="font-size:1.8rem;margin-bottom:0;">From the <em>Blog</em></h2>
-      <div id="recent-posts" class="recent-grid reveal"></div>
+      <div id="recent-posts" class="recent-grid reveal"><noscript><p class="noscript-note">Recent writing is available when JavaScript is enabled.</p></noscript></div>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer"><div class="wrapper footer-inner">
   <span class="footer-name">Bavly Badr</span>
-  <span class="footer-copy" id="footer-year">© <span id="yr"></span> · BEVO copyright reserved</span>
+  <span class="footer-copy" id="footer-year">© <span id="yr"></span> Bavly Badr. All rights reserved.</span>
   <div class="footer-links">
-    <a href="https://github.com/BEVOOO1" target="_blank">GitHub</a>
-    <a href="https://www.facebook.com/bavlyd.badr" target="_blank">Facebook</a>
-    <a href="admin.html" class="footer-admin-btn">⚙ Admin</a>
+    <a href="https://github.com/BEVOOO1" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.facebook.com/bavlyd.badr" target="_blank" rel="noopener noreferrer">Facebook</a>
   </div>
 </div></footer>
 
@@ -223,9 +226,9 @@
 async function loadRecent() {
   const posts = await DB.blog.getRecent();
   const el = document.getElementById('recent-posts');
-  if (!posts.length) { el.innerHTML = `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.82rem;padding:1rem 0;">No blog posts yet. <a href="admin.html" style="color:var(--gold);">Add one in the admin panel →</a></div>`; return; }
+  if (!posts.length) { el.innerHTML = `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.82rem;padding:1rem 0;">No blog posts published yet.</div>`; return; }
   el.innerHTML = posts.map(p=>`
-    <a class="recent-card" href="blog.html#${escAttr(p.id)}">
+    <a class="recent-card" href="/blog#${escAttr(p.id)}">
       <div class="rc-type">${sanitizeHTML(p.category||'Blog')}</div>
       <div class="rc-title">${sanitizeHTML(p.title)}</div>
       <div class="rc-date">${sanitizeHTML(p.date||'')}</div>

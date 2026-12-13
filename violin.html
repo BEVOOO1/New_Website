@@ -8,7 +8,8 @@
 <meta property="og:title" content="Violin — Bavly Badr">
 <meta property="og:description" content="Violin performances and recordings by Bavly Badr.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bavlybadr.vercel.app/violin.html">
+<meta property="og:url" content="https://bavlybadr.vercel.app/violin">
+<link rel="canonical" href="https://bavlybadr.vercel.app/violin">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Violin performances by Bavly Badr — classical, sacred, and ensemble recordings.">
@@ -196,10 +197,11 @@
 
 /* Volume */
 .mlb-vol{display:flex;align-items:center;gap:.8rem;margin-bottom:2rem;}
-.mlb-vol-ic{color:var(--text-dim);cursor:pointer;flex-shrink:0;}
+.mlb-vol-ic{color:var(--text-dim);cursor:pointer;flex-shrink:0;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;}
 .mlb-vol-ic svg{width:18px;height:18px;fill:currentColor;display:block;transition:fill .2s;}
 .mlb-vol-ic:hover svg{fill:var(--gold);}
 .mlb-vol-track{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:10px;cursor:pointer;overflow:hidden;}
+.mlb-vol-track:focus-visible{outline:2px solid var(--gold-light);outline-offset:8px;}
 .mlb-vol-fill{height:100%;background:linear-gradient(to right,rgba(212,175,120,.45),var(--gold));border-radius:10px;width:75%;pointer-events:none;}
 
 /* Divider + description */
@@ -228,28 +230,30 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
-<div class="grain"></div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <nav class="nav" id="main-nav"><div class="nav-inner">
-  <a href="index.html" class="nav-logo">B<span>.</span></a>
+  <a href="/" class="nav-logo">B<span>.</span></a>
   <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="design.html">Design</a>
-      <a href="video.html">Video</a>
-      <a href="violin.html" class="active">Violin</a>
-      <a href="projects.html">Projects</a>
-      <a href="competitions.html">Competitions</a>
-      <a href="blog.html">Blog</a>
+      <a href="/">Home</a>
+      <a href="/design">Design</a>
+      <a href="/video">Video</a>
+      <a href="/violin" class="active">Violin</a>
+      <a href="/projects">Projects</a>
+      <a href="/competitions">Competitions</a>
+      <a href="/blog">Blog</a>
     </div>
-  <button class="nav-menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a><a href="design.html">Design</a><a href="video.html">Video</a>
-  <a href="violin.html">Violin</a><a href="projects.html">Projects</a><a href="competitions.html">Competitions</a>
-  <a href="blog.html">Blog</a>
+  <a href="/">Home</a><a href="/design">Design</a><a href="/video">Video</a>
+  <a href="/violin">Violin</a><a href="/projects">Projects</a><a href="/competitions">Competitions</a>
+  <a href="/blog">Blog</a>
 </div>
 
+<main id="main-content" tabindex="-1">
 <section class="page-hero">
   <div class="page-hero-bg">
     <div class="page-hero-orb hero-orb-vn"></div>
@@ -270,16 +274,16 @@
       <div class="quote-attr">Plato</div>
     </div>
     <div class="section-label reveal">Performances &amp; Recordings</div>
-    <div id="perf-grid" class="perf-grid reveal"></div>
+    <div id="perf-grid" class="perf-grid reveal"><noscript><p class="noscript-note">The performance archive requires JavaScript to load.</p></noscript></div>
   </div>
 </section>
+</main>
 
 <footer class="footer"><div class="wrapper footer-inner">
   <span class="footer-name">Bavly Badr</span>
-  <span class="footer-copy" id="footer-year">© <span id="yr"></span> · BEVO copyright reserved</span>
+  <span class="footer-copy" id="footer-year">© <span id="yr"></span> Bavly Badr. All rights reserved.</span>
   <div class="footer-links">
-    <a href="https://github.com/BEVOOO1" target="_blank">GitHub</a>
-    <a href="admin.html" class="footer-admin-btn">⚙ Admin</a>
+    <a href="https://github.com/BEVOOO1" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </div></footer>
 
@@ -287,9 +291,9 @@
 <div class="mlb" id="mlb">
   <div class="mlb-orb1"></div>
   <div class="mlb-orb2"></div>
-  <button class="mlb-close" id="mlbClose">✕</button>
-  <button class="mlb-nav" id="mlbPrev">‹</button>
-  <button class="mlb-nav" id="mlbNext">›</button>
+  <button class="mlb-close" id="mlbClose" aria-label="Close performance player">✕</button>
+  <button class="mlb-nav" id="mlbPrev" aria-label="Previous performance">‹</button>
+  <button class="mlb-nav" id="mlbNext" aria-label="Next performance">›</button>
 
   <div class="mlb-layout">
     <!-- LEFT: VINYL + BAR VISUALIZER -->
@@ -315,20 +319,20 @@
 
       <!-- Play controls -->
       <div class="mlb-controls" id="mlbControls">
-        <button class="mlb-btn" id="mlbPrevBtn"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
-        <button class="mlb-btn mlb-btn-play" id="mlbPlayBtn">
-          <svg class="mlb-pi"  viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="mlb-pai" style="display:none" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <button class="mlb-btn" id="mlbPrevBtn" aria-label="Previous track"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+        <button class="mlb-btn mlb-btn-play" id="mlbPlayBtn" aria-label="Play performance">
+          <svg class="mlb-pi" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="mlb-pai" aria-hidden="true" style="display:none" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
         </button>
-        <button class="mlb-btn" id="mlbNextBtn"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+        <button class="mlb-btn" id="mlbNextBtn" aria-label="Next track"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
       </div>
 
       <!-- Volume -->
       <div class="mlb-vol" id="mlbVolRow">
-        <div class="mlb-vol-ic" id="mlbMute">
-          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-        </div>
-        <div class="mlb-vol-track" id="mlbVolTrack">
+        <button class="mlb-vol-ic" id="mlbMute" type="button" aria-label="Mute audio" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+        <div class="mlb-vol-track" id="mlbVolTrack" role="slider" tabindex="0" aria-label="Volume" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
           <div class="mlb-vol-fill" id="mlbVolFill"></div>
         </div>
       </div>
@@ -383,6 +387,7 @@ function syncUI(playing) {
   _playing = playing;
   document.querySelector('.mlb-pi' ).style.display = playing ? 'none' : '';
   document.querySelector('.mlb-pai').style.display = playing ? ''     : 'none';
+  document.getElementById('mlbPlayBtn').setAttribute('aria-label', playing ? 'Pause performance' : 'Play performance');
   document.querySelectorAll('.pc').forEach((el, i) => el.classList.toggle('playing', playing && i === _idx));
 }
 
@@ -615,7 +620,7 @@ function openPlayer(idx, autoplay) {
     ${v.description ? `<div class="mlb-lbl">About</div><div class="mlb-desc">${sanitizeHTML(v.description)}</div><div class="mlb-hr"></div>` : ''}
     ${isExt ? `<div class="mlb-lbl">Listen</div>
       <a class="mlb-ext" href="${escAttr(safeUrl(v.mediaUrl))}" target="_blank" rel="noopener">${eico} Listen / Watch on ${sanitizeHTML(dom)}</a>` : ''}
-    ${!v.mediaUrl ? `<div class="mlb-no-media">No recording yet. Add one in the <a href="admin.html">Admin panel →</a></div>` : ''}`;
+    ${!v.mediaUrl ? `<div class="mlb-no-media">No recording is available for this performance yet.</div>` : ''}`;
 
   /* Nav arrows */
   document.getElementById('mlbPrev').style.display = _items.length > 1 ? '' : 'none';
@@ -679,15 +684,33 @@ document.getElementById('mlbTrack').addEventListener('click', e => {
 
 /* Volume */
 let _vol = 0.75; gAudio.volume = _vol;
-document.getElementById('mlbVolTrack').addEventListener('click', e => {
-  const r = e.currentTarget.getBoundingClientRect();
-  _vol = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+const volumeTrack = document.getElementById('mlbVolTrack');
+function setVolume(value) {
+  _vol = Math.max(0, Math.min(1, value));
   gAudio.volume = _vol;
   document.getElementById('mlbVolFill').style.width = (_vol * 100) + '%';
+  volumeTrack.setAttribute('aria-valuenow', String(Math.round(_vol * 100)));
+}
+volumeTrack.addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  setVolume((e.clientX - r.left) / r.width);
+});
+volumeTrack.addEventListener('keydown', e => {
+  let nextVolume;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') nextVolume = _vol + 0.05;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') nextVolume = _vol - 0.05;
+  else if (e.key === 'Home') nextVolume = 0;
+  else if (e.key === 'End') nextVolume = 1;
+  else return;
+  e.preventDefault();
+  setVolume(nextVolume);
 });
 document.getElementById('mlbMute').addEventListener('click', () => {
   gAudio.muted = !gAudio.muted;
-  document.getElementById('mlbMute').style.opacity = gAudio.muted ? '.3' : '1';
+  const muteButton = document.getElementById('mlbMute');
+  muteButton.style.opacity = gAudio.muted ? '.3' : '1';
+  muteButton.setAttribute('aria-pressed', String(gAudio.muted));
+  muteButton.setAttribute('aria-label', gAudio.muted ? 'Unmute audio' : 'Mute audio');
 });
 
 /* ══ RENDER CARDS ══ */
@@ -698,7 +721,7 @@ async function init() {
   if (!_items.length) {
     el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:5rem;color:var(--text-dim);">
       <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.2;">🎻</div>
-      <div style="font-size:.85rem;">No performances yet. <a href="admin.html" style="color:var(--gold);">Add some in Admin →</a></div>
+      <div style="font-size:.85rem;">No performances published yet.</div>
     </div>`;
     return;
   }

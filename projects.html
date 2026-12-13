@@ -8,7 +8,8 @@
 <meta property="og:title" content="Projects — Bavly Badr">
 <meta property="og:description" content="Software engineering projects by Bavly Badr.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bavlybadr.vercel.app/projects.html">
+<meta property="og:url" content="https://bavlybadr.vercel.app/projects">
+<link rel="canonical" href="https://bavlybadr.vercel.app/projects">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Software projects by Bavly Badr — full-stack web platforms, engineering tools, and open-source work.">
@@ -117,28 +118,30 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
-<div class="grain"></div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <nav class="nav" id="main-nav"><div class="nav-inner">
-  <a href="index.html" class="nav-logo">B<span>.</span></a>
+  <a href="/" class="nav-logo">B<span>.</span></a>
   <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="design.html">Design</a>
-      <a href="video.html">Video</a>
-      <a href="violin.html">Violin</a>
-      <a href="projects.html" class="active">Projects</a>
-      <a href="competitions.html">Competitions</a>
-      <a href="blog.html">Blog</a>
+      <a href="/">Home</a>
+      <a href="/design">Design</a>
+      <a href="/video">Video</a>
+      <a href="/violin">Violin</a>
+      <a href="/projects" class="active">Projects</a>
+      <a href="/competitions">Competitions</a>
+      <a href="/blog">Blog</a>
     </div>
-  <button class="nav-menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a><a href="design.html">Design</a><a href="video.html">Video</a>
-  <a href="violin.html">Violin</a><a href="projects.html">Projects</a><a href="competitions.html">Competitions</a>
-  <a href="blog.html">Blog</a>
+  <a href="/">Home</a><a href="/design">Design</a><a href="/video">Video</a>
+  <a href="/violin">Violin</a><a href="/projects">Projects</a><a href="/competitions">Competitions</a>
+  <a href="/blog">Blog</a>
 </div>
 
+<main id="main-content" tabindex="-1">
 <section class="page-hero">
   <div class="page-hero-bg"><div class="page-hero-orb hero-orb-p"></div></div>
   <div class="wrapper">
@@ -151,30 +154,30 @@
 
 <section style="padding:5rem 0 8rem;">
   <div class="wrapper">
-    <div id="projects-list" class="reveal"></div>
+    <div id="projects-list" class="reveal"><noscript><p class="noscript-note">The project list requires JavaScript to load.</p></noscript></div>
   </div>
 </section>
+</main>
 
 <footer class="footer"><div class="wrapper footer-inner">
   <span class="footer-name">Bavly Badr</span>
-  <span class="footer-copy" id="footer-year">© <span id="yr"></span> · BEVO copyright reserved</span>
+  <span class="footer-copy" id="footer-year">© <span id="yr"></span> Bavly Badr. All rights reserved.</span>
   <div class="footer-links">
-    <a href="https://github.com/BEVOOO1" target="_blank">GitHub</a>
-    <a href="admin.html" class="footer-admin-btn">⚙ Admin</a>
+    <a href="https://github.com/BEVOOO1" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </div></footer>
 
 <!-- PROJECT MODAL -->
 <div class="pm-overlay" id="pmOverlay">
-  <button class="pm-close" id="pmClose">✕</button>
+  <button class="pm-close" id="pmClose" aria-label="Close project details">✕</button>
   <div class="pm-inner" id="pmContent"></div>
 </div>
 
 <!-- IMAGE LIGHTBOX -->
 <div class="ilb-overlay" id="ilbOverlay">
-  <button class="ilb-close" id="ilbClose">✕</button>
-  <button class="ilb-nav" id="ilbPrev">‹</button>
-  <button class="ilb-nav" id="ilbNext">›</button>
+  <button class="ilb-close" id="ilbClose" aria-label="Close project image">✕</button>
+  <button class="ilb-nav" id="ilbPrev" aria-label="Previous project image">‹</button>
+  <button class="ilb-nav" id="ilbNext" aria-label="Next project image">›</button>
   <img class="ilb-img" id="ilbImg" src="" alt="">
 </div>
 
@@ -298,7 +301,7 @@ async function init() {
   if (!_projects.length) {
     el.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-dim);">
       <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">⚙️</div>
-      <div style="font-size:.82rem;">No projects yet. <a href="admin.html" style="color:var(--gold);">Add some in Admin →</a></div>
+      <div style="font-size:.82rem;">No projects published yet.</div>
     </div>`; return;
   }
 

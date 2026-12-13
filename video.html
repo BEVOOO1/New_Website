@@ -8,7 +8,8 @@
 <meta property="og:title" content="Video — Bavly Badr">
 <meta property="og:description" content="Cinematic video editing and motion work by Bavly Badr.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bavlybadr.vercel.app/video.html">
+<meta property="og:url" content="https://bavlybadr.vercel.app/video">
+<link rel="canonical" href="https://bavlybadr.vercel.app/video">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Video work by Bavly Badr — cinematic edits, church productions, and documentary-style storytelling.">
@@ -173,28 +174,30 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
-<div class="grain"></div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <nav class="nav" id="main-nav"><div class="nav-inner">
-  <a href="index.html" class="nav-logo">B<span>.</span></a>
+  <a href="/" class="nav-logo">B<span>.</span></a>
   <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="design.html">Design</a>
-      <a href="video.html" class="active">Video</a>
-      <a href="violin.html">Violin</a>
-      <a href="projects.html">Projects</a>
-      <a href="competitions.html">Competitions</a>
-      <a href="blog.html">Blog</a>
+      <a href="/">Home</a>
+      <a href="/design">Design</a>
+      <a href="/video" class="active">Video</a>
+      <a href="/violin">Violin</a>
+      <a href="/projects">Projects</a>
+      <a href="/competitions">Competitions</a>
+      <a href="/blog">Blog</a>
     </div>
-  <button class="nav-menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a><a href="design.html">Design</a><a href="video.html">Video</a>
-  <a href="violin.html">Violin</a><a href="projects.html">Projects</a><a href="competitions.html">Competitions</a>
-  <a href="blog.html">Blog</a>
+  <a href="/">Home</a><a href="/design">Design</a><a href="/video">Video</a>
+  <a href="/violin">Violin</a><a href="/projects">Projects</a><a href="/competitions">Competitions</a>
+  <a href="/blog">Blog</a>
 </div>
 
+<main id="main-content" tabindex="-1">
 <section class="page-hero">
   <div class="page-hero-bg">
     <div class="page-hero-orb hero-orb-v"></div>
@@ -210,24 +213,24 @@
 
 <section style="padding:5rem 0 8rem;">
   <div class="wrapper">
-    <div id="video-grid" class="video-grid reveal"></div>
+    <div id="video-grid" class="video-grid reveal"><noscript><p class="noscript-note">The video gallery requires JavaScript to load.</p></noscript></div>
   </div>
 </section>
+</main>
 
 <footer class="footer"><div class="wrapper footer-inner">
   <span class="footer-name">Bavly Badr</span>
-  <span class="footer-copy" id="footer-year">© <span id="yr"></span> · BEVO copyright reserved</span>
+  <span class="footer-copy" id="footer-year">© <span id="yr"></span> Bavly Badr. All rights reserved.</span>
   <div class="footer-links">
-    <a href="https://github.com/BEVOOO1" target="_blank">GitHub</a>
-    <a href="admin.html" class="footer-admin-btn">⚙ Admin</a>
+    <a href="https://github.com/BEVOOO1" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </div></footer>
 
 <!-- ═══════════════════════════ FULL-SCREEN LIGHTBOX ═══════════════════════════ -->
 <div class="vlb" id="vlb">
-  <button class="vlb-close" id="vlbClose">✕</button>
-  <button class="vlb-nav" id="vlbPrev">‹</button>
-  <button class="vlb-nav" id="vlbNext">›</button>
+  <button class="vlb-close" id="vlbClose" aria-label="Close video player">✕</button>
+  <button class="vlb-nav" id="vlbPrev" aria-label="Previous video">‹</button>
+  <button class="vlb-nav" id="vlbNext" aria-label="Next video">›</button>
 
   <!-- Video player area -->
   <div class="vlb-video-wrap" id="vlbVideoWrap"></div>
@@ -369,7 +372,7 @@ async function init() {
   if (!_items.length) {
     el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:5rem;color:var(--text-dim);">
       <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.2;">🎬</div>
-      <div style="font-size:.85rem;">No videos yet. <a href="admin.html" style="color:var(--gold);">Add some in Admin →</a></div>
+      <div style="font-size:.85rem;">No videos published yet.</div>
     </div>`;
     return;
   }

@@ -7,7 +7,8 @@
 <meta property="og:title" content="Blog — Bavly Badr">
 <meta property="og:description" content="Writing and thoughts by Bavly Badr.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bavlybadr.vercel.app/blog.html">
+<meta property="og:url" content="https://bavlybadr.vercel.app/blog">
+<link rel="canonical" href="https://bavlybadr.vercel.app/blog">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Blog by Bavly Badr — engineering write-ups, competition reflections, music thoughts, and personal stories.">
@@ -57,26 +58,28 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas><div class="grain"></div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <nav class="nav" id="main-nav"><div class="nav-inner">
-  <a href="index.html" class="nav-logo">B<span>.</span></a>
+  <a href="/" class="nav-logo">B<span>.</span></a>
   <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="design.html">Design</a>
-      <a href="video.html">Video</a>
-      <a href="violin.html">Violin</a>
-      <a href="projects.html">Projects</a>
-      <a href="competitions.html">Competitions</a>
-      <a href="blog.html" class="active">Blog</a>
+      <a href="/">Home</a>
+      <a href="/design">Design</a>
+      <a href="/video">Video</a>
+      <a href="/violin">Violin</a>
+      <a href="/projects">Projects</a>
+      <a href="/competitions">Competitions</a>
+      <a href="/blog" class="active">Blog</a>
     </div>
-  <button class="nav-menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a><a href="design.html">Design</a><a href="video.html">Video</a>
-  <a href="violin.html">Violin</a><a href="projects.html">Projects</a><a href="competitions.html">Competitions</a>
-  <a href="blog.html">Blog</a>
+  <a href="/">Home</a><a href="/design">Design</a><a href="/video">Video</a>
+  <a href="/violin">Violin</a><a href="/projects">Projects</a><a href="/competitions">Competitions</a>
+  <a href="/blog">Blog</a>
 </div>
 
+<main id="main-content" tabindex="-1">
 <section class="page-hero"><div class="page-hero-bg"><div class="page-hero-orb hero-orb-bl"></div></div>
   <div class="wrapper" id="hero-content">
     <div class="section-label" style="animation:fadeUp .6s ease both;">Writing</div>
@@ -87,15 +90,15 @@
 <div class="divider"></div>
 
 <section style="padding:5rem 0 8rem;"><div class="wrapper">
-  <div id="main-content"></div>
+  <div id="blog-list"><noscript><p class="noscript-note">The blog archive requires JavaScript to load.</p></noscript></div>
 </div></section>
+</main>
 
 <footer class="footer"><div class="wrapper footer-inner">
   <span class="footer-name">Bavly Badr</span>
-  <span class="footer-copy" id="footer-year">© <span id="yr"></span> · BEVO copyright reserved</span>
+  <span class="footer-copy" id="footer-year">© <span id="yr"></span> Bavly Badr. All rights reserved.</span>
   <div class="footer-links">
-    <a href="https://github.com/BEVOOO1" target="_blank">GitHub</a>
-    <a href="admin.html" class="footer-admin-btn">⚙ Admin</a>
+    <a href="https://github.com/BEVOOO1" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </div></footer>
 
@@ -104,11 +107,11 @@
 <script>
 async function showList() {
   const posts = await DB.blog.getAll();
-  const el = document.getElementById('main-content');
+  const el = document.getElementById('blog-list');
   if (!posts.length) {
     el.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-dim);">
       <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">📝</div>
-      <div style="font-size:.82rem;">No blog posts yet. <a href="admin.html" style="color:var(--gold);">Write your first post →</a></div>
+      <div style="font-size:.82rem;">No blog posts published yet.</div>
     </div>`; return;
   }
   el.innerHTML = `<div class="blog-grid reveal">
@@ -139,7 +142,7 @@ async function showPost(id, pushState = true) {
   const heroEl = document.getElementById('hero-content');
   if (heroEl) heroEl.style.display = 'none';
   const tags = (post.tags||[]).map(t=>`<span class="tag-pill">${sanitizeHTML(t)}</span>`).join('');
-  document.getElementById('main-content').innerHTML = `
+  document.getElementById('blog-list').innerHTML = `
     <div class="post-reader reveal">
       <button class="post-back" onclick="goBackToList()">← Back to Blog</button>
       <div class="post-header">
