@@ -5,9 +5,9 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07080f">
-<meta name="description" content="About Bavly Badr — a computer engineering student working across software, church media, video editing, and violin.">
+<meta name="description" content="About Bavly Badr — a student developer exploring computer engineering, practical software, creative media, and music.">
 <meta property="og:title" content="About — Bavly Badr">
-<meta property="og:description" content="A computer engineering student working across software, church media, video editing, and violin.">
+<meta property="og:description" content="A student developer exploring computer engineering, practical software, creative media, and music.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bavlybadr.vercel.app/about">
 <meta property="og:image" content="https://bavlybadr.vercel.app/myimage.jpg">
@@ -30,8 +30,15 @@
 .about-card p{font-size:.84rem;line-height:1.8;color:var(--text-dim);margin-bottom:1.2rem;}
 .about-card a{display:inline-flex;align-items:center;gap:.45rem;color:var(--gold-light);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;}
 .about-card a:hover{color:var(--gold);}
+.about-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:clamp(3rem,6vw,5rem);}
+.about-detail{padding:clamp(1.4rem,3vw,2rem);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--glass-deep);}
+.about-detail h2{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:400;margin-bottom:1rem;}
+.about-detail p{font-size:.84rem;line-height:1.8;color:var(--text-dim);}
+.about-detail p+p{margin-top:.7rem;}
+.tool-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem;list-style:none;}
+.tool-list li{padding:.45rem .7rem;border:1px solid var(--border);border-radius:999px;color:var(--text-muted);font-size:.7rem;letter-spacing:.04em;}
 .about-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:3rem;}
-@media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
+@media(max-width:760px){.about-grid,.about-details{grid-template-columns:1fr;}}
 </style>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
@@ -66,7 +73,7 @@
     <div class="wrapper">
       <div class="section-label">About</div>
       <h1 class="section-title" style="font-size:clamp(3rem,6vw,5rem);">Built across<br><em>disciplines.</em></h1>
-      <p style="font-size:.9rem;line-height:1.9;color:var(--text-dim);max-width:560px;margin-top:1.5rem;">Computer engineering, church media, video editing, and violin — brought together in one portfolio.</p>
+      <p style="font-size:.9rem;line-height:1.9;color:var(--text-dim);max-width:560px;margin-top:1.5rem;">Student-led software, engineering experiments, church media, video editing, and violin — brought together in one portfolio.</p>
     </div>
   </section>
   <div class="divider"></div>
@@ -75,13 +82,13 @@
       <div class="about-lead">
         <div class="section-label">A little context</div>
         <h2 class="section-title">Different tools.<br><em>One point of view.</em></h2>
-        <p>Bavly Badr is a computer engineering student who builds software systems, designs for his church community, edits video, and plays violin. This portfolio keeps those practices side by side: each has its own space, with the work itself available to explore.</p>
-        <p>The software projects range from community tools to a mobile support application. The creative pages collect church design and video work, while the violin page is dedicated to performances and recordings.</p>
+        <p>Bavly Badr is a Grade 11 student following the Cambridge International curriculum, with an interest in computer engineering, practical software, and problem-solving. Alongside software projects, he designs for his church community, edits video, explores hardware, and plays violin.</p>
+        <p>The work ranges from MEZA, a QR-based church-points system, to LifeBuddy, an assistive-technology concept for people living with Alzheimer's disease and dementia. This portfolio presents those projects as well as creative work and music.</p>
       </div>
       <div class="about-grid">
         <article class="about-card">
           <h2>Engineering</h2>
-          <p>Featured projects include the Al Karma Seniors Community App, the Church Points &amp; Card Management System, and the Alzheimer Support Application.</p>
+          <p>MEZA explores QR-based member accounts and centralized points management. LifeBuddy is an assistive-technology concept in development; it has not been patient-tested.</p>
           <a href="/projects">Explore software projects <span aria-hidden="true">→</span></a>
         </article>
         <article class="about-card">
@@ -94,6 +101,22 @@
           <p>Violin performances and recordings are collected separately from the software and media work.</p>
           <a href="/violin">Visit the violin page <span aria-hidden="true">→</span></a>
         </article>
+      </div>
+      <div class="about-details">
+        <section class="about-detail" aria-labelledby="education-title">
+          <h2 id="education-title">Education &amp; direction</h2>
+          <p>Cambridge International studies · Grade 11 · Expected graduation 2027.</p>
+          <p>Academic interests include computer science, mathematics, physics, computer hardware, and engineering, with a long-term goal of studying computer engineering.</p>
+        </section>
+        <section class="about-detail" aria-labelledby="tools-title">
+          <h2 id="tools-title">Tools explored</h2>
+          <p>Technologies and creative tools used or explored across projects and independent work:</p>
+          <ul class="tool-list">
+            <li>Python</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li>
+            <li>Firebase</li><li>Redis</li><li>MIT App Inventor</li><li>APIs</li>
+            <li>ESP32</li><li>Autodesk Fusion</li><li>DaVinci Resolve</li><li>Canva</li>
+          </ul>
+        </section>
       </div>
       <div class="about-links">
         <a href="/projects" class="btn-gold">Explore the work</a>
