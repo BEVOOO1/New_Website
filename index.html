@@ -41,9 +41,6 @@
 .portrait-frame picture{position:absolute;inset:0;display:block;}
 .portrait-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) brightness(.88) contrast(1.05);}
 .portrait-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(212,175,120,.08) 0%,transparent 40%,rgba(6,8,16,.6) 100%);}
-.portrait-badges{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;z-index:10;display:flex;flex-direction:column;gap:.5rem;}
-.pbadge{background:rgba(6,8,16,.78);backdrop-filter:blur(20px);border:1px solid rgba(212,175,120,.2);border-radius:100px;padding:.4rem 1rem;font-family:'Tenor Sans',sans-serif;font-size:.67rem;letter-spacing:.1em;color:rgba(212,175,120,.8);display:inline-flex;align-items:center;gap:.5rem;width:fit-content;}
-.pbadge::before{content:'◆';font-size:.45rem;}
 .work-preview{padding:4rem 0 8rem;}
 .work-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
 .work-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--glass);border:1px solid rgba(201,169,110,.2);cursor:pointer;text-decoration:none;display:block;isolation:isolate;transition:transform .35s cubic-bezier(.23,1,.32,1),border-color .35s,box-shadow .35s;}
@@ -177,11 +174,6 @@
               <source media="(min-width:640px)" type="image/webp" srcset="myimage-800.webp 800w, myimage-1200.webp 1200w" sizes="(min-width:1920px) 520px, (min-width:1536px) 460px, (min-width:901px) 400px, 240px">
               <img src="myimage.jpg" alt="Bavly Badr" width="1200" height="1600" decoding="async" loading="lazy" fetchpriority="high">
             </picture>
-            <div class="portrait-badges">
-              <span class="pbadge">Computer Engineering Student</span>
-              <span class="pbadge">Church Designer &amp; Editor</span>
-              <span class="pbadge">Violinist</span>
-            </div>
           </div>
         </div>
       </div>
