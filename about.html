@@ -66,6 +66,13 @@
 .about-project-note{margin-top:.65rem;color:var(--text-dim);font-size:.68rem;line-height:1.6;}
 .about-text-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:1.4rem;color:var(--gold-light);font-size:.69rem;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;}
 .about-text-link:hover{color:var(--gold);}
+.about-documents-note{max-width:320px;color:var(--text-dim);font-size:.8rem;line-height:1.75;}
+.about-document-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
+.about-document-card{min-height:230px;padding:1.5rem;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--border);border-radius:var(--radius-md);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));}
+.about-document-icon{width:2.5rem;height:2.5rem;display:grid;place-items:center;margin-bottom:1.5rem;border:1px solid var(--border-gold);border-radius:50%;background:rgba(201,169,110,.06);color:var(--gold-light);font-size:1.05rem;}
+.about-document-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--text);}
+.about-document-card p{margin-top:.55rem;color:var(--text-dim);font-size:.75rem;line-height:1.7;}
+.about-document-status{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:1.3rem;color:var(--gold-dim);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;}
 .about-practice{padding-top:clamp(2rem,5vw,4rem);}
 .about-practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
 .about-practice-card{min-height:220px;padding:1.5rem;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--glass-deep);text-decoration:none;transition:transform .3s,border-color .3s,background .3s;}
@@ -95,13 +102,15 @@
   .about-section-heading{display:block;}
   .about-section-heading .section-label{margin-bottom:.8rem;}
   .about-practice-grid{grid-template-columns:1fr 1fr;}
+  .about-document-grid{grid-template-columns:1fr 1fr;}
+  .about-documents-note{margin-top:.9rem;}
 }
 @media(max-width:520px){
   .about-title{font-size:clamp(2.7rem,13vw,4rem);}
   .about-portrait{width:min(88%,320px);}
   .about-actions{align-items:stretch;flex-direction:column;}
   .about-actions a{justify-content:center;}
-  .about-project-grid,.about-practice-grid{grid-template-columns:1fr;}
+  .about-project-grid,.about-practice-grid,.about-document-grid{grid-template-columns:1fr;}
   .about-project-card{min-height:260px;}
   .about-practice-card{min-height:190px;}
   .about-outro{align-items:flex-start;flex-direction:column;}
@@ -179,6 +188,38 @@
       <div class="about-fact">
         <span class="about-fact-label">03 / Outside code</span>
         <span class="about-fact-value">Church media · video · violin</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section about-documents" id="documents" aria-labelledby="documents-title">
+    <div class="wrapper">
+      <div class="about-section-heading">
+        <div>
+          <div class="section-label">Downloads</div>
+          <h2 class="section-title" id="documents-title">My documents,<br><em>in one place.</em></h2>
+        </div>
+        <p class="about-documents-note">PDF downloads will be available here once the files are added.</p>
+      </div>
+      <div class="about-document-grid">
+        <article class="about-document-card">
+          <span class="about-document-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#file-text"></use></svg></span>
+          <h3>Personal statement</h3>
+          <p>A downloadable PDF copy will be added here.</p>
+          <span class="about-document-status"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#clock-3"></use></svg>File not added yet</span>
+        </article>
+        <article class="about-document-card">
+          <span class="about-document-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#file-text"></use></svg></span>
+          <h3>Resume</h3>
+          <p>A downloadable PDF copy will be added here.</p>
+          <span class="about-document-status"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#clock-3"></use></svg>File not added yet</span>
+        </article>
+        <article class="about-document-card">
+          <span class="about-document-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#file-text"></use></svg></span>
+          <h3>CV</h3>
+          <p>A downloadable PDF copy will be added here.</p>
+          <span class="about-document-status"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#clock-3"></use></svg>File not added yet</span>
+        </article>
       </div>
     </div>
   </section>
