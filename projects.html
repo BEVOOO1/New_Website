@@ -47,7 +47,7 @@
 .p-desc{font-family:'Tenor Sans',sans-serif;font-size:.84rem;line-height:1.85;color:var(--text-dim);margin-bottom:1.5rem;max-width:780px;}
 .p-feats{list-style:none;margin-bottom:1.5rem;display:flex;flex-direction:column;gap:.45rem;}
 .p-feats li{font-size:.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:.7rem;line-height:1.5;}
-.p-feats li::before{content:'→';color:var(--gold);flex-shrink:0;}
+.p-feats li .icon,.pm-feats li .icon{color:var(--gold);flex-shrink:0;margin-top:.1em;}
 .p-tech{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
 
 .p-preview-strip{display:flex;gap:.7rem;margin-bottom:1.5rem;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem;}
@@ -86,7 +86,6 @@
 .pm-desc{font-family:'Tenor Sans',sans-serif;font-size:.88rem;line-height:1.9;color:var(--text-muted);margin-bottom:2rem;}
 .pm-feats{list-style:none;margin-bottom:2rem;display:flex;flex-direction:column;gap:.5rem;}
 .pm-feats li{font-size:.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:.8rem;line-height:1.6;}
-.pm-feats li::before{content:'→';color:var(--gold);flex-shrink:0;}
 .pm-tech{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
 
 .pm-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:2rem;}
@@ -170,13 +169,13 @@
 
 <!-- PROJECT MODAL -->
 <div class="pm-overlay" id="pmOverlay">
-  <button class="pm-close" id="pmClose" aria-label="Close project details">✕</button>
+  <button class="pm-close" id="pmClose" aria-label="Close project details"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
   <div class="pm-inner" id="pmContent"></div>
 </div>
 
 <!-- IMAGE LIGHTBOX -->
 <div class="ilb-overlay" id="ilbOverlay">
-  <button class="ilb-close" id="ilbClose" aria-label="Close project image">✕</button>
+  <button class="ilb-close" id="ilbClose" aria-label="Close project image"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
   <button class="ilb-nav" id="ilbPrev" aria-label="Previous project image">‹</button>
   <button class="ilb-nav" id="ilbNext" aria-label="Next project image">›</button>
   <img class="ilb-img" id="ilbImg" src="" alt="">
@@ -184,6 +183,7 @@
 
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="db.js"></script>
+<script src="icons.js"></script>
 <script src="shared.js"></script>
 <script>
 'use strict';
@@ -236,15 +236,15 @@ function openProject(idx) {
   const p = _projects[idx];
   if (!p) return;
   const images = p.images || [];
-  const feats  = (p.features || []).map(f => `<li>${sanitizeHTML(f)}</li>`).join('');
+  const feats  = (p.features || []).map(f => `<li>${PortfolioIcons.render('arrow-right')} ${sanitizeHTML(f)}</li>`).join('');
   const tech   = (p.techStack || []).map(t => `<span class="tag-pill">${sanitizeHTML(t)}</span>`).join('');
 
   const mainLinks = [
-    p.links?.github ? `<a class="pm-link github" href="${escAttr(safeUrl(p.links.github))}" target="_blank" rel="noopener">🐙 GitHub</a>` : '',
-    p.links?.live   ? `<a class="pm-link" href="${escAttr(safeUrl(p.links.live))}" target="_blank" rel="noopener">🌐 Live Site</a>` : '',
-    p.links?.demo   ? `<a class="pm-link" href="${escAttr(safeUrl(p.links.demo))}" target="_blank" rel="noopener">▶ Demo</a>` : '',
-    ...(p.pdfs||[]).map(pdf => `<a class="pm-link pdf" href="${escAttr(safeUrl(pdf.url))}" target="_blank" rel="noopener">📄 ${sanitizeHTML(pdf.label||'Document')}</a>`),
-    ...(p.extraLinks||[]).map(l => `<a class="pm-link" href="${escAttr(safeUrl(l.url))}" target="_blank" rel="noopener">${sanitizeHTML(l.label||l.url)}</a>`),
+    p.links?.github ? `<a class="pm-link github" href="${escAttr(safeUrl(p.links.github))}" target="_blank" rel="noopener">${PortfolioIcons.render('code-xml')} GitHub</a>` : '',
+    p.links?.live   ? `<a class="pm-link" href="${escAttr(safeUrl(p.links.live))}" target="_blank" rel="noopener">${PortfolioIcons.render('globe')} Live Site</a>` : '',
+    p.links?.demo   ? `<a class="pm-link" href="${escAttr(safeUrl(p.links.demo))}" target="_blank" rel="noopener">${PortfolioIcons.render('play')} Demo</a>` : '',
+    ...(p.pdfs||[]).map(pdf => `<a class="pm-link pdf" href="${escAttr(safeUrl(pdf.url))}" target="_blank" rel="noopener">${PortfolioIcons.render('file-text')} ${sanitizeHTML(pdf.label||'Document')}</a>`),
+    ...(p.extraLinks||[]).map(l => `<a class="pm-link" href="${escAttr(safeUrl(l.url))}" target="_blank" rel="noopener">${PortfolioIcons.render('external-link')} ${sanitizeHTML(l.label||l.url)}</a>`),
   ].filter(Boolean).join('');
 
   const galleryHTML = images.length ? `
@@ -267,7 +267,7 @@ function openProject(idx) {
 
   pmContent.innerHTML = `
     <div class="pm-hero">
-      <div class="pm-icon">${p.icon||'⚙️'}</div>
+      <div class="pm-icon">${PortfolioIcons.render(p.icon, 'code-xml')}</div>
       <div class="pm-hero-info">
         <span class="pm-status" style="${statusStyle}">${sanitizeHTML(p.statusLabel||p.status||'Completed')}</span>
         <div class="pm-title">${sanitizeHTML(p.title)}</div>
@@ -301,13 +301,13 @@ async function init() {
   const el = document.getElementById('projects-list');
   if (!_projects.length) {
     el.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-dim);">
-      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">⚙️</div>
+      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">${PortfolioIcons.render('code-xml')}</div>
       <div style="font-size:.82rem;">No projects published yet.</div>
     </div>`; return;
   }
 
   el.innerHTML = _projects.map((p, idx) => {
-    const feats = (p.features||[]).map(f=>`<li>${sanitizeHTML(f)}</li>`).join('');
+    const feats = (p.features||[]).map(f=>`<li>${PortfolioIcons.render('arrow-right')} ${sanitizeHTML(f)}</li>`).join('');
     const tech  = (p.techStack||[]).map(t=>`<span class="tag-pill">${sanitizeHTML(t)}</span>`).join('');
     const images = p.images||[];
     const previewStrip = images.length ? `
@@ -324,7 +324,7 @@ async function init() {
 
     return `<div class="project-card" data-proj="${idx}" role="group" tabindex="0" aria-label="Project details for ${escAttr(p.title)}. Press Enter to open.">
       <div class="p-header">
-        <div class="p-icon-col">${p.icon||'⚙️'}</div>
+        <div class="p-icon-col">${PortfolioIcons.render(p.icon, 'code-xml')}</div>
         <div class="p-header-info">
           <span class="p-status ${statusClass}">${sanitizeHTML(p.statusLabel||p.status||'Completed')}</span>
           <div class="p-title">${sanitizeHTML(p.title)}</div>
@@ -337,7 +337,7 @@ async function init() {
         ${tech?`<div class="p-tech">${tech}</div>`:''}
         ${previewStrip}
         <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;">
-          <button class="p-view-btn" data-proj="${idx}">↗ View Full Details</button>
+          <button class="p-view-btn" data-proj="${idx}">${PortfolioIcons.render('external-link')} View Full Details</button>
           ${hasLinks?`<span style="font-size:.68rem;color:var(--text-dim);">${[p.links?.github?'GitHub':'',p.links?.live?'Live':'',p.links?.demo?'Demo':''].filter(Boolean).join(' · ')}</span>`:''}
         </div>
       </div>

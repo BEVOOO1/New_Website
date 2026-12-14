@@ -292,7 +292,7 @@
 <div class="mlb" id="mlb">
   <div class="mlb-orb1"></div>
   <div class="mlb-orb2"></div>
-  <button class="mlb-close" id="mlbClose" aria-label="Close performance player">✕</button>
+  <button class="mlb-close" id="mlbClose" aria-label="Close performance player"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
   <button class="mlb-nav" id="mlbPrev" aria-label="Previous performance">‹</button>
   <button class="mlb-nav" id="mlbNext" aria-label="Next performance">›</button>
 
@@ -348,6 +348,7 @@
 
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="db.js"></script>
+<script src="icons.js"></script>
 <script src="shared.js"></script>
 <script>
 'use strict';
@@ -616,7 +617,9 @@ function openPlayer(idx, autoplay) {
 
   /* Description + external link */
   let dom = ''; if (isExt) { try { dom = new URL(v.mediaUrl).hostname.replace('www.',''); } catch(e) {} }
-  const eico = v.mediaUrl?.includes('youtube')?'▶': v.mediaUrl?.includes('soundcloud')?'🎵':'🔗';
+  const eico = v.mediaUrl?.includes('youtube') ? PortfolioIcons.render('play')
+    : v.mediaUrl?.includes('soundcloud') ? PortfolioIcons.render('audio-lines')
+    : PortfolioIcons.render('external-link');
   document.getElementById('mlbDetails').innerHTML = `
     ${v.description ? `<div class="mlb-lbl">About</div><div class="mlb-desc">${sanitizeHTML(v.description)}</div><div class="mlb-hr"></div>` : ''}
     ${isExt ? `<div class="mlb-lbl">Listen</div>
@@ -721,7 +724,7 @@ async function init() {
 
   if (!_items.length) {
     el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:5rem;color:var(--text-dim);">
-      <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.2;">🎻</div>
+      <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.2;">${PortfolioIcons.render('audio-lines')}</div>
       <div style="font-size:.85rem;">No performances published yet.</div>
     </div>`;
     return;
@@ -730,14 +733,14 @@ async function init() {
   el.innerHTML = _items.map((v, i) => {
     const playable = isPlayable(v.mediaUrl);
     const isExt    = v.mediaUrl && v.mediaUrl.startsWith('http') && !playable;
-    const cta      = playable ? '▶ Play' : isExt ? '↗ Listen' : 'Details';
+    const cta      = playable ? `${PortfolioIcons.render('play')} Play` : isExt ? `${PortfolioIcons.render('external-link')} Listen` : 'Details';
     return `<article class="pc" onclick="openPlayer(${i})">
       <div class="pc-art">
         <div class="pc-art-bg"></div>
         <div class="pc-vinyl"></div>
         <div class="pc-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="pc-play-overlay">
-          <div class="pc-play-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="pc-play-ring">${PortfolioIcons.render('play')}</div>
         </div>
       </div>
       <div class="pc-info">

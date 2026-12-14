@@ -21,9 +21,15 @@ using the admin panel in production.
 | `admin.html` | Admin CMS — **Google OAuth protected** |
 | `shared.css` | Global design system |
 | `shared.js` | Canvas, nav, reveal, lazy loading, utilities |
+| `icons.js` / `icons.svg` | Allow-listed Lucide icon renderer and local SVG sprite |
+| `LICENSES/LUCIDE.txt` | Lucide icon licenses |
 | `db.js` | Supabase REST layer + image compression + 30s cache |
 | `robots.txt` | Crawler rules; keeps the admin route out of discovery |
 | `sitemap.xml` | Clean public URLs for search engines |
+
+The site serves its Lucide icons locally; dynamic icon names are restricted to
+the bundled symbol allow-list. The copied Lucide license file includes the
+applicable ISC and MIT notices.
 
 ---
 
@@ -63,7 +69,7 @@ those hosts do not run the protected `/api/admin/*` functions.
 
 ---
 
-## 🚀 Before Publishing Checklist
+## Before Publishing Checklist
 
 1. Configure the Vercel environment variables listed above.
 2. Set `ADMIN_EMAIL` to the intended Google account.
@@ -74,7 +80,7 @@ those hosts do not run the protected `/api/admin/*` functions.
 
 ---
 
-## 📦 Deployment
+## Deployment
 
 The public pages are static HTML, but protected CMS writes and uploads use
 Vercel Python Functions. Deploy the production site to Vercel:
@@ -88,7 +94,7 @@ JavaScript origins and to `ADMIN_ALLOWED_ORIGINS`.
 
 ---
 
-## 🗄️ Storage (Supabase)
+## Storage (Supabase)
 
 All content lives in Supabase (PostgreSQL + Storage):
 
@@ -141,7 +147,7 @@ key. Supabase RLS and table grants must be updated by running
 
 ---
 
-## 🔒 Security Summary
+## Security Summary
 
 The admin page is intentionally omitted from public navigation. Open `/admin`
 directly when needed; the path is not a security control. Google authentication

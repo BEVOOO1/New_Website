@@ -104,14 +104,14 @@
 </div></footer>
 
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
-<script src="db.js"></script><script src="shared.js"></script>
+<script src="db.js"></script><script src="icons.js"></script><script src="shared.js"></script>
 <script>
 async function showList() {
   const posts = await DB.blog.getAll();
   const el = document.getElementById('blog-list');
   if (!posts.length) {
     el.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-dim);">
-      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">📝</div>
+      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">${PortfolioIcons.render('file-text')}</div>
       <div style="font-size:.82rem;">No blog posts published yet.</div>
     </div>`; return;
   }
@@ -126,7 +126,7 @@ async function showList() {
           <div class="bc-excerpt">${sanitizeHTML(p.excerpt||'')}</div>
           <div class="bc-meta">
             <span class="bc-date">${sanitizeHTML(p.date||'')}</span>
-            <span class="bc-read">Read →</span>
+            <span class="bc-read">Read ${PortfolioIcons.render('arrow-right')}</span>
           </div>
           <div class="bc-tags" style="margin-top:.8rem">${tags}</div>
         </div>
@@ -145,7 +145,7 @@ async function showPost(id, pushState = true) {
   const tags = (post.tags||[]).map(t=>`<span class="tag-pill">${sanitizeHTML(t)}</span>`).join('');
   document.getElementById('blog-list').innerHTML = `
     <div class="post-reader reveal">
-      <button class="post-back" onclick="goBackToList()">← Back to Blog</button>
+      <button class="post-back" onclick="goBackToList()">${PortfolioIcons.render('arrow-left')} Back to Blog</button>
       <div class="post-header">
         <div class="post-cat">${sanitizeHTML(post.category||'Blog')}</div>
         <h1 class="post-title">${sanitizeHTML(post.title)}</h1>

@@ -49,7 +49,7 @@
 .vc:hover .vc-play{background:rgba(7,8,15,.45);}
 .vc-play-ring{width:58px;height:58px;border-radius:50%;background:rgba(212,175,120,.14);border:2px solid rgba(212,175,120,.45);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8);transition:all .35s cubic-bezier(.23,1,.32,1);backdrop-filter:blur(12px);}
 .vc:hover .vc-play-ring{opacity:1;transform:scale(1);}
-.vc-play-ring svg{width:22px;height:22px;fill:var(--gold);margin-left:3px;}
+.vc-play-ring svg{width:22px;height:22px;color:var(--gold);margin-left:3px;}
 .vc-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;}
 .vc-ph-icon{font-size:2rem;opacity:.15;}
 .vc-ph-txt{font-family:'Tenor Sans',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);}
@@ -130,7 +130,7 @@
   display:flex;align-items:center;justify-content:center;
   backdrop-filter:blur(16px);transition:all .35s;
 }
-.vlb-thumb-ring svg{width:30px;height:30px;fill:var(--gold);margin-left:5px;}
+.vlb-thumb-ring svg{width:30px;height:30px;color:var(--gold);margin-left:5px;}
 .vlb-thumb-btn:hover .vlb-thumb-ring{background:rgba(212,175,120,.3);transform:scale(1.1);box-shadow:0 0 60px rgba(212,175,120,.35);}
 .vlb-thumb-label{font-family:'Tenor Sans',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,120,.8);}
 /* No embed placeholder */
@@ -229,7 +229,7 @@
 
 <!-- ═══════════════════════════ FULL-SCREEN LIGHTBOX ═══════════════════════════ -->
 <div class="vlb" id="vlb">
-  <button class="vlb-close" id="vlbClose" aria-label="Close video player">✕</button>
+  <button class="vlb-close" id="vlbClose" aria-label="Close video player"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
   <button class="vlb-nav" id="vlbPrev" aria-label="Previous video">‹</button>
   <button class="vlb-nav" id="vlbNext" aria-label="Next video">›</button>
 
@@ -255,11 +255,12 @@
 
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="db.js"></script>
+<script src="icons.js"></script>
 <script src="shared.js"></script>
 <script>
 'use strict';
 
-const PLAY_SVG = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+const PLAY_SVG = PortfolioIcons.render('play');
 let _items = [];
 let _lbIdx = 0;
 
@@ -301,7 +302,7 @@ function renderLb() {
   } else {
     wrap.innerHTML = `
       <div class="vlb-no-embed">
-        <div class="vlb-no-embed-icon">🎬</div>
+        <div class="vlb-no-embed-icon">${PortfolioIcons.render('video')}</div>
         <div class="vlb-no-embed-txt">No embed URL — see links below</div>
       </div>`;
   }
@@ -309,7 +310,7 @@ function renderLb() {
   // ── Info ──
   document.getElementById('vlbTitle').textContent   = v.title || '';
   document.getElementById('vlbCat').textContent     = v.category || '';
-  document.getElementById('vlbDur').textContent     = v.duration ? '⏱ ' + v.duration : '';
+  document.getElementById('vlbDur').innerHTML       = v.duration ? `${PortfolioIcons.render('clock-3')} ${sanitizeHTML(v.duration)}` : '';
   document.getElementById('vlbDesc').textContent    = v.description || '';
   document.getElementById('vlbCounter').textContent = `${_lbIdx + 1} / ${_items.length}`;
 
@@ -323,8 +324,8 @@ function renderLb() {
   if (links.length) {
     linksEl.innerHTML = links.map(l => {
       const url  = safeUrl(l.url);
-      const icon = l.url.includes('youtube') ? '▶' : l.url.includes('vimeo') ? '◆' : l.url.includes('drive') ? '📁' : '↗';
-      return `<a class="vlb-link" href="${escAttr(url)}" target="_blank" rel="noopener">${icon} ${sanitizeHTML(l.label || 'Watch')}</a>`;
+      const icon = l.url.includes('youtube') ? 'play' : l.url.includes('drive') ? 'folder-open' : 'external-link';
+      return `<a class="vlb-link" href="${escAttr(url)}" target="_blank" rel="noopener">${PortfolioIcons.render(icon)} ${sanitizeHTML(l.label || 'Watch')}</a>`;
     }).join('');
   } else {
     linksEl.innerHTML = '';
@@ -340,7 +341,7 @@ function loadEmbed(idx) {
 function loadEmbedDirect(url) {
   if (!isSafeEmbedUrl(url)) {
     document.getElementById('vlbVideoWrap').innerHTML =
-      `<div class="vlb-no-embed"><div class="vlb-no-embed-icon">⚠️</div><div class="vlb-no-embed-txt">Unsupported embed source</div></div>`;
+      `<div class="vlb-no-embed"><div class="vlb-no-embed-icon">${PortfolioIcons.render('circle-question-mark')}</div><div class="vlb-no-embed-txt">Unsupported embed source</div></div>`;
     return;
   }
   document.getElementById('vlbVideoWrap').innerHTML =
@@ -372,7 +373,7 @@ async function init() {
 
   if (!_items.length) {
     el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:5rem;color:var(--text-dim);">
-      <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.2;">🎬</div>
+      <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.2;">${PortfolioIcons.render('video')}</div>
       <div style="font-size:.85rem;">No videos published yet.</div>
     </div>`;
     return;
@@ -382,7 +383,7 @@ async function init() {
     const tags  = (v.tags || []).map(t => `<span class="tag-pill">${sanitizeHTML(t)}</span>`).join('');
     const thumb = v.thumbnail
       ? `<img src="${escAttr(v.thumbnail)}" alt="${escAttr(v.title)}">`
-      : `<div class="vc-ph"><div class="vc-ph-icon">🎬</div><div class="vc-ph-txt">No thumbnail</div></div>`;
+      : `<div class="vc-ph"><div class="vc-ph-icon">${PortfolioIcons.render('video')}</div><div class="vc-ph-txt">No thumbnail</div></div>`;
 
     return `<article class="vc" data-video-idx="${i}" role="button" tabindex="0" aria-label="Play video: ${escAttr(v.title)}" onclick="openLightbox(${i})">
       <div class="vc-thumb">
@@ -399,7 +400,7 @@ async function init() {
         ${tags ? `<div class="vc-tags">${tags}</div>` : ''}
         <div class="vc-footer">
           <span class="vc-date">${sanitizeHTML(v.date || '')}</span>
-          <span class="vc-cta">Watch ${v.embedUrl ? '▶' : '↗'}</span>
+          <span class="vc-cta">Watch ${PortfolioIcons.render(v.embedUrl ? 'play' : 'external-link')}</span>
         </div>
       </div>
     </article>`;

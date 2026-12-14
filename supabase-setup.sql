@@ -162,10 +162,10 @@ insert into violin (id, title, composer, type, description, date, featured) valu
 on conflict (id) do nothing;
 
 insert into competitions (id, title, scope, icon, year, outcome, description, learned) values
-  ('c1', 'ICEF — International Competition', 'International · Innovation', '🏆', '2024', 'Participant',
+  ('c1', 'ICEF — International Competition', 'International · Innovation', 'trophy', '2024', 'Participant',
    'Submitted and presented the Alzheimer Support Mobile Application.',
    'Presenting a technical project to judges sharpened my ability to communicate engineering decisions clearly.'),
-  ('c2', 'NASA Space Apps Challenge',        'Global · Hackathon',        '🚀', '2024', 'Participant',
+  ('c2', 'NASA Space Apps Challenge',        'Global · Hackathon',        'globe', '2024', 'Participant',
    'Participated in one of the world''s largest annual hackathons organized by NASA.',
    'High-pressure engineering builds a different instinct — prioritization, scoping, and delivering something functional.')
 on conflict (id) do nothing;
@@ -182,12 +182,12 @@ insert into blog (id, title, category, date, excerpt, content, featured, tags) v
 on conflict (id) do nothing;
 
 insert into projects (id, title, subtitle, icon, status, status_label, description, tech_stack, features, links, date, featured) values
-  ('p1', 'Church Points & Card Management System', 'Full-Stack Web Platform', '⚙️', 'live', 'Live & Deployed',
+  ('p1', 'Church Points & Card Management System', 'Full-Stack Web Platform', 'code-xml', 'live', 'Live & Deployed',
    'A complete points management system for a church community.',
    '["HTML/CSS/JS","Database","Backend","Deployment"]',
    '["Designed system architecture and database structure from scratch","Frontend interface and backend logic","Physical card identification with digital tracking"]',
    '{"github":"","live":"","demo":""}', '2024-12-01', true),
-  ('p2', 'Alzheimer Support Application', 'MIT App Inventor · Mobile', '🧠', 'complete', 'ICEF Submission',
+  ('p2', 'Alzheimer Support Application', 'MIT App Inventor · Mobile', 'heart-pulse', 'complete', 'ICEF Submission',
    'A multi-feature mobile application for Alzheimer patients and caregivers.',
    '["MIT App Inventor","Algorithm Design","Mobile UI"]',
    '["Reminder and scheduling functionality","Memory assistance tools","Multi-screen structured interface"]',

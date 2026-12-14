@@ -138,7 +138,7 @@
 
 <!-- LIGHTBOX -->
 <div class="dlb-overlay" id="dlbOverlay">
-  <button class="dlb-close" id="dlbClose" aria-label="Close design image">✕</button>
+  <button class="dlb-close" id="dlbClose" aria-label="Close design image"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button>
   <button class="dlb-nav" id="dlbPrev" aria-label="Previous design image">‹</button>
   <button class="dlb-nav" id="dlbNext" aria-label="Next design image">›</button>
   <img id="dlbImg" src="" alt="">
@@ -151,6 +151,7 @@
 
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 <script src="db.js"></script>
+<script src="icons.js"></script>
 <script src="shared.js"></script>
 <script>
 'use strict';
@@ -229,7 +230,7 @@ function renderGallery() {
 
   if (!items.length) {
     el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--text-dim);">
-      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">🎨</div>
+      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">${PortfolioIcons.render('palette')}</div>
       <div style="font-size:.82rem;">No design work published yet.</div>
     </div>`; return;
   }
@@ -244,9 +245,9 @@ function renderGallery() {
       ? `<img class="lazy-img" data-src="${escAttr(item.image)}" alt="${escAttr(item.title)}" loading="lazy">
          <div class="dc-overlay">
            <div class="dc-view-label">View Full</div>
-           <div class="dc-view-icon">↗</div>
+           <div class="dc-view-icon">${PortfolioIcons.render('arrow-up-right')}</div>
          </div>`
-      : `<div class="dc-thumb-ph"><div class="dc-ph-icon">🎨</div><div class="dc-ph-hint">Add image in admin</div></div>`;
+      : `<div class="dc-thumb-ph"><div class="dc-ph-icon">${PortfolioIcons.render('palette')}</div><div class="dc-ph-hint">Add image in admin</div></div>`;
 
     return `<div class="design-card${isFeatured?' featured':''}" data-img-idx="${clickable?imgIdx:'-1'}" ${clickable?`role="button" tabindex="0" aria-label="Open ${escAttr(item.title)} image"`:''} style="${!clickable?'cursor:default':''}">
       <div class="dc-thumb">${thumbContent}</div>

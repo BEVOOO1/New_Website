@@ -56,6 +56,17 @@ body {
   border-radius: 4px;
 }
 
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
 /* ── CANVAS & GRAIN ── */
 #bg-canvas {
   position: fixed;

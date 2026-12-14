@@ -87,7 +87,7 @@
   </div>
 </div></footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
-<script src="db.js"></script><script src="shared.js"></script>
+<script src="db.js"></script><script src="icons.js"></script><script src="shared.js"></script>
 <script>
 async function init() {
   const items = await DB.competitions.getAll();
@@ -95,13 +95,13 @@ async function init() {
   const learnedEl = document.getElementById('learned-section');
   if (!items.length) {
     listEl.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--text-dim);">
-      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">🏆</div>
+      <div style="font-size:2rem;margin-bottom:.8rem;opacity:.3;">${PortfolioIcons.render('award')}</div>
       <div style="font-size:.82rem;">No competition entries published yet.</div>
     </div>`; return;
   }
   listEl.innerHTML = items.map(c=>`
     <div class="comp-card">
-      <div class="comp-icon-col">${sanitizeHTML(c.icon||'🏆')}</div>
+      <div class="comp-icon-col">${PortfolioIcons.render(c.icon, 'award')}</div>
       <div class="comp-body">
         <div>
           <div class="comp-scope">${sanitizeHTML(c.scope||'')}</div>
